@@ -458,3 +458,21 @@ td.num, th.num { white-space: nowrap; }
   .callbar .c1 { background: var(--brand); color: #fff; }
   .callbar .c2 { background: #1f9d55; color: #fff; }
 }
+
+/* 공통 운영 기준 박스 (A/S·토너·대체기·단기 렌탈) */
+.std-box {
+  background: #eef4ff; border: 1px solid #c5d6f5; border-radius: 16px;
+  padding: 20px 22px 14px; margin: 0 0 26px;
+}
+.std-box h2 {
+  font-size: 17px !important; margin: 0 0 10px !important; padding: 0 !important;
+  color: var(--brand); letter-spacing: -.01em; display: flex; align-items: center; gap: 8px;
+}
+.std-box h2::before {
+  content: "i"; display: inline-flex; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 14px; font-weight: 800;
+  align-items: center; justify-content: center;
+}
+.std-box ul { margin: 0; padding-left: 1.2em; }
+.std-box li { font-size: 15px; margin-bottom: .45em; color: #1f3557; }
+.std-box li::marker { color: var(--brand); }
