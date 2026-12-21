@@ -40,6 +40,20 @@
 - [월 출력량별 무한잉크 vs A3 컬러 레이저 복합기 비교](https://guide.hprinter.co.kr/articles/inkjet-vs-laser-copier-guide.html) — 월 500매·1,500매·3,000매 사무실 기준으로 HP 오피스젯 8710·캐논 GX7192 무한잉크 복합기와 신도리코 D321·캐논 iR C3222 A3 컬러 레이저 복합기의 월 렌탈료(VAT 별도), 기본매수, 초과 출력 단가를 비교했습니다. 월 유지비 계산 예시와 선택 체크리스트를 확인하세요.
 - [프랜차이즈·기업 10~100여 대 다지점 복합기·PC 통합 렌탈 — 전국 동시 설치·통합 세금계산서 기준](https://guide.hprinter.co.kr/articles/franchise-enterprise-bulk-rental-guide.html) — 프랜차이즈·기업이 10~100여 대 다지점에 복합기와 사무용 PC를 한 번에 렌탈할 때 확인할 기준을 정리했습니다. 서울·경기 당일·익일 설치와 전국 신속 설치, 주력 기종 월 렌탈료(VAT 별도)·기본매수·초과요금(흑백 10원·컬러 100원), 설치비·출장비·회수비 0원, 전국 지점 방문 A/S, 정식 세금계산서와 사무용 PC·노트북 4종 동시 렌탈 기준까지 한 표로 비교합니다.
 
+## 지역별 복합기렌탈 사이트
+- [성남복합기렌탈](https://seongnam.hprinter.co.kr/)
+- [수원복합기렌탈](https://suwon.hprinter.co.kr/)
+- [안양복합기렌탈](https://anyang.hprinter.co.kr/)
+- [동탄복합기렌탈](https://dongtan.hprinter.co.kr/)
+- [화성복합기렌탈](https://hwaseong.hprinter.co.kr/)
+- [용인복합기렌탈](https://yongin.hprinter.co.kr/)
+- [분당복합기렌탈](https://bundang.hprinter.co.kr/)
+- [판교복합기렌탈](https://pangyo.hprinter.co.kr/)
+- [평택복합기렌탈](https://pyeongtaek.hprinter.co.kr/)
+- [오산복합기렌탈](https://osan.hprinter.co.kr/)
+- [마이프린터 본몰](https://www.hprinter.co.kr/)
+- [렌탈상품 전체 기종](https://www.hprinter.co.kr/product/list.html?cate_no=159)
+
 ## 자주 묻는 질문
 - Q: 마이프린터 복합기 렌탈 월 요금은 얼마부터인가요?
   A: 3년 약정 시작가 기준으로 A4 컬러 무한잉크 복합기는 월 30,000원(HP 오피스젯 8710, 기본매수 500매)부터, A4 컬러 레이저 복합기는 월 40,000원(교세라 5526, 기본매수 흑백 100·컬러 100)부터, A3 컬러 레이저 복합기는 월 50,000원(신도리코 D321, 기본매수 흑백 1,000·컬러 100)부터입니다. A1·A2 플로터는 월 60,000원(HP 디자인젯 T250, 기본매수 500매)부터입니다. 모든 월 렌탈료는 부가세(VAT) 별도입니다.

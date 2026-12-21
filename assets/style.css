@@ -261,7 +261,7 @@ td.num, th.num { white-space: nowrap; }
 
 /* ---------- footer ---------- */
 .site-footer { background: #0f1622; color: #aeb9c9; font-size: 13.5px; padding: 32px 0 90px; }
-.site-footer .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
+.site-footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
 .site-footer .brandline { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .site-footer .brandline img { width: 92px; background: #fff; padding: 4px 6px; border-radius: 6px; }
 .site-footer .brandline strong { color: #fff; font-size: 15px; }
@@ -269,6 +269,7 @@ td.num, th.num { white-space: nowrap; }
 .site-footer .biz { color: #8f9bad; line-height: 1.8; margin-bottom: 12px; }
 .site-footer .copy { color: #6f7b8d; font-size: 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.site-footer .fcol-title { display: block; color: #fff; font-size: 14px; margin-bottom: 12px; }
 .site-footer a { color: #dcE6f5; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 
