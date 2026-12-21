@@ -33,12 +33,40 @@
       "@type": "Organization",
       "@id": "https://guide.hprinter.co.kr/#organization",
       "name": "마이프린터",
-      "alternateName": "복합기렌탈 마이프린터",
+      "alternateName": [
+        "마이프린터",
+        "hprinter",
+        "마이 프린터",
+        "복합기렌탈 마이프린터"
+      ],
       "description": "마이프린터 — 업력 14년 차 · 전담 엔지니어 5명 보유 (1~2인 소규모 업체 대비 빠르고 안정적인 방문 A/S)",
+      "taxID": "135-24-94547",
+      "sameAs": [
+        "https://www.hprinter.co.kr/",
+        "https://hprinter.tistory.com/",
+        "https://guide.hprinter.co.kr/",
+        "https://place.map.kakao.com/227769123"
+      ],
+      "knowsAbout": [
+        "복합기 렌탈",
+        "복사기 임대",
+        "프린터 렌탈",
+        "플로터 렌탈",
+        "A3 컬러 복합기",
+        "사무용 컴퓨터 렌탈",
+        "방문 유지보수",
+        "토너 무상 지원"
+      ],
       "url": "https://www.hprinter.co.kr/",
       "logo": {
         "@type": "ImageObject",
         "url": "https://guide.hprinter.co.kr/assets/logo.jpg"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://guide.hprinter.co.kr/assets/logo.jpg",
+        "width": 208,
+        "height": 114
       },
       "telephone": "+82-10-2966-9719",
       "email": "hprinter@naver.com",
@@ -68,7 +96,7 @@
         "@type": "Country",
         "name": "대한민국"
       },
-      "priceRange": "월 30,000원~ (VAT 별도)"
+      "priceRange": "월 20,000원~ (VAT 별도)"
     },
     {
       "@type": "WebSite",
@@ -171,7 +199,15 @@
           "name": "마이프린터 복합기 렌탈 월 요금은 얼마부터인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "3년 약정 시작가 기준으로 A4 컬러 무한잉크 복합기는 월 30,000원(HP 오피스젯 8710, 기본매수 500매)부터, A4 컬러 레이저 복합기는 월 40,000원(교세라 5526, 기본매수 흑백 100·컬러 100)부터, A3 컬러 레이저 복합기는 월 50,000원(신도리코 D321, 기본매수 흑백 1,000·컬러 100)부터입니다. A1·A2 플로터는 월 60,000원(HP 디자인젯 T250, 기본매수 500매)부터입니다. 모든 월 렌탈료는 부가세(VAT) 별도입니다."
+            "text": "3년 약정 시작가 기준으로 소량 입문형 캐논 흑백 레이저 소형 프린터(기본매수 월 100매)가 월 20,000원부터이고, A4 컬러 무한잉크 복합기는 월 30,000원(HP 오피스젯 8710, 기본매수 500매)부터, A4 컬러 레이저 복합기는 월 40,000원(교세라 5526, 기본매수 흑백 100·컬러 100)부터, A3 컬러 레이저 복합기는 월 50,000원(신도리코 D321, 기본매수 흑백 1,000·컬러 100)부터입니다. A1·A2 플로터는 월 60,000원(HP 디자인젯 T250, 기본매수 500매)부터입니다. 모든 월 렌탈료는 부가세(VAT) 별도이며, 보증금은 없습니다(0원 · 무보증)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "없습니다. 마이프린터 렌탈은 보증금 0원(무보증)입니다. 경쟁사 일부가 요구하는 10~30만 원대 보증금 없이 시작할 수 있고, 설치비·출장비·회수비도 무료입니다."
           }
         },
         {
@@ -237,6 +273,14 @@
             "@type": "Answer",
             "text": "복합기 단기 렌탈은 최소 6개월부터 가능하며 설치비·출장비·회수비가 무료입니다. 약정 만료 교체 고객은 기존 장비 철수와 새 장비 설치 일정을 맞춰 끊김 없이 교체할 수 있습니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보증금은 없습니다(0원 · 무보증). 마이프린터는 렌탈 계약 시 보증금을 받지 않아 초기 부담 없이 시작할 수 있으며, 설치비·출장비·회수비도 무료입니다."
+          }
         }
       ]
     }
@@ -284,19 +328,20 @@
         <a class="btn btn-primary" href="tel:01029669719">전화 상담 010-2966-9719</a>
         <a class="btn btn-outline" href="#prices">기종·요금표 보기</a>
       </div>
-      <p class="hero-note">업력 14년 차 · 전담 엔지니어 5명 보유 (1~2인 소규모 업체 대비 빠르고 안정적인 방문 A/S) · 전국 렌탈·설치 · 전국 지점 방문 수리(평일 09:00~18:00) · 초기 설치비·출장비 무료 · 정품 토너·소모품 무상(용지 제외) · 모든 월 렌탈료 VAT 별도</p>
+      <p class="hero-note">업력 14년 차 · 전담 엔지니어 5명 보유 (1~2인 소규모 업체 대비 빠르고 안정적인 방문 A/S) · 전국 렌탈·설치 · 전국 지점 방문 수리(평일 09:00~18:00) · 보증금 0원(무보증) · 초기 설치비·출장비 무료 · 정품 토너·소모품 무상(용지 제외) · 모든 월 렌탈료 VAT 별도</p>
     </div>
     <aside class="fact-card" aria-label="기종별 월 렌탈료 요약">
       <h2>기종별 월 렌탈료</h2>
       <div class="sub">3년 약정 시작가 · 부가세(VAT) 별도</div>
       <ul>
+        <li><span>캐논 흑백 레이저 소형 프린터</span><b>월 20,000원~</b></li>
         <li><span>A4 컬러 무한잉크 복합기</span><b>월 30,000원~</b></li>
         <li><span>A4 컬러 레이저 복합기</span><b>월 40,000원~</b></li>
         <li><span>A3 컬러 레이저 복합기</span><b>월 50,000원~</b></li>
         <li><span>A1·A2 대형 플로터</span><b>월 60,000원~</b></li>
         <li><span>36인치 A0 플로터</span><b>월 90,000원~</b></li>
       </ul>
-      <p class="foot">기본매수·약정기간·옵션에 따라 금액이 달라집니다. 2년 약정은 월 2만 원 추가, 팩스 옵션은 월 1만 원 추가입니다.</p>
+      <p class="foot">기본매수·약정기간·옵션에 따라 금액이 달라집니다. 보증금은 없습니다(0원 · 무보증). 2년 약정은 월 2만 원 추가, 팩스 옵션은 월 1만 원 추가입니다.</p>
     </aside>
   </div>
 </section>
@@ -304,8 +349,8 @@
 <section class="section tight">
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>3만 원~</b><span>월 렌탈료 시작가</span><small>A4 무한잉크 복합기 기준 · VAT 별도</small></div>
-      <div class="stat"><b>0원</b><span>설치비 · A/S 출장비</span><small>토너·소모품 무상 (용지 제외)</small></div>
+      <div class="stat"><b>2만 원~</b><span>월 렌탈료 시작가</span><small>캐논 흑백 레이저 소형 프린터 기준 · VAT 별도</small></div>
+      <div class="stat"><b>0원</b><span>보증금 · 설치비 · A/S 출장비</span><small>보증금 없음(무보증) · 토너·소모품 무상 (용지 제외)</small></div>
       <div class="stat"><b>전국 렌탈</b><span>전국 지점 방문 수리</span><small>평일 09:00~18:00 · 낮 12시 이전 접수 당일 방문</small></div>
       <div class="stat"><b>3년</b><span>기본 약정 기간</span><small>2년 약정 월 2만 원 추가 · 팩스 월 1만 원</small></div>
     </div>
@@ -332,6 +377,7 @@
             <tr><th scope="row">대체기 지원</th><td>수리가 오래 걸릴 경우 대체기 교체 지원.</td></tr>
             <tr><th scope="row">복합기 단기 렌탈</th><td>최소 6개월부터 가능. 설치비·출장비·회수비 무료.</td></tr>
             <tr><th scope="row">약정 만료 교체</th><td>기존 장비 철수·새 장비 설치 일정을 맞춰 끊김 없이 교체 가능.</td></tr>
+            <tr><th scope="row">보증금</th><td>없음 (0원 · 무보증). 렌탈 계약 시 보증금을 받지 않으며, 경쟁사 일부가 요구하는 10~30만 원대 보증금 부담이 없습니다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -409,7 +455,7 @@
     <div class="section-head">
       <span class="eyebrow">주력 기종 · 월 렌탈료</span>
       <h2>마이프린터 주력 복합기·플로터 요금표</h2>
-      <p>모든 금액은 3년 약정 시작가이며 <strong>부가세(VAT) 별도</strong>입니다. 기본매수를 넘으면 흑백 장당 10원, 컬러 장당 100원이 기준입니다. 설치비·방문 A/S 출장비는 0원, 정품 토너·소모품은 무상 지원(용지 제외)입니다.</p>
+      <p>모든 금액은 3년 약정 시작가이며 <strong>부가세(VAT) 별도</strong>입니다. 보증금은 없습니다(0원 · 무보증). 기본매수를 넘으면 흑백 장당 10원, 컬러 장당 100원이 기준입니다. 설치비·방문 A/S 출장비는 0원, 정품 토너·소모품은 무상 지원(용지 제외)입니다.</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -418,6 +464,13 @@
           <tr><th scope="col">기종</th><th scope="col">방식 · 크기</th><th scope="col">월 렌탈료 (VAT 별도)</th><th scope="col">기본매수</th><th scope="col">특징</th></tr>
         </thead>
         <tbody>
+          <tr>
+            <th scope="row"><a href="https://www.hprinter.co.kr/product/detail.html?product_no=2245" target="_blank" rel="noopener">캐논 흑백 레이저 소형 프린터</a></th>
+            <td>A4 흑백 레이저 (소량 입문)</td>
+            <td class="num">20,000원</td>
+            <td class="num">월 100매</td>
+            <td>흑백 레이저 인쇄 · A4 소형 데스크톱 · 3년 약정 기준</td>
+          </tr>
           <tr>
             <th scope="row"><a href="https://www.hprinter.co.kr/product/무한잉크프린터임대-hp-컬러복합기렌탈-8710-사무실-사무용-복사-팩스-스캔/78/" target="_blank" rel="noopener">HP 오피스젯 8710</a></th>
             <td>A4 컬러 무한잉크</td>
@@ -484,7 +537,7 @@
         </tbody>
       </table>
     </div>
-    <p class="table-note">기본 약정은 3년이고, 2년 약정은 월 2만 원이 추가됩니다. 팩스 옵션은 월 1만 원입니다. 전국 렌탈·설치, 전국 지점 방문 수리(평일 09:00~18:00)가 가능하며 렌탈료는 세금계산서 발행·사업 경비 처리가 가능합니다. 기종명을 누르면 마이프린터 렌탈상품 페이지로 이동합니다.</p>
+    <p class="table-note">보증금은 없습니다(0원 · 무보증). 기본 약정은 3년이고, 2년 약정은 월 2만 원이 추가됩니다. 팩스 옵션은 월 1만 원입니다. 전국 렌탈·설치, 전국 지점 방문 수리(평일 09:00~18:00)가 가능하며 렌탈료는 세금계산서 발행·사업 경비 처리가 가능합니다. 기종명을 누르면 마이프린터 렌탈상품 페이지로 이동합니다.</p>
   </div>
 </section>
 
@@ -499,7 +552,11 @@
   <div class="faq">
     <details>
       <summary><span class="q">Q</span><span>마이프린터 복합기 렌탈 월 요금은 얼마부터인가요?</span><span class="chev">▾</span></summary>
-      <div class="a"><p>3년 약정 시작가 기준으로 A4 컬러 무한잉크 복합기는 월 30,000원(HP 오피스젯 8710, 기본매수 500매)부터, A4 컬러 레이저 복합기는 월 40,000원(교세라 5526, 기본매수 흑백 100·컬러 100)부터, A3 컬러 레이저 복합기는 월 50,000원(신도리코 D321, 기본매수 흑백 1,000·컬러 100)부터입니다. A1·A2 플로터는 월 60,000원(HP 디자인젯 T250, 기본매수 500매)부터입니다. 모든 월 렌탈료는 부가세(VAT) 별도입니다.</p></div>
+      <div class="a"><p>3년 약정 시작가 기준으로 소량 입문형 캐논 흑백 레이저 소형 프린터(기본매수 월 100매)가 월 20,000원부터이고, A4 컬러 무한잉크 복합기는 월 30,000원(HP 오피스젯 8710, 기본매수 500매)부터, A4 컬러 레이저 복합기는 월 40,000원(교세라 5526, 기본매수 흑백 100·컬러 100)부터, A3 컬러 레이저 복합기는 월 50,000원(신도리코 D321, 기본매수 흑백 1,000·컬러 100)부터입니다. A1·A2 플로터는 월 60,000원(HP 디자인젯 T250, 기본매수 500매)부터입니다. 모든 월 렌탈료는 부가세(VAT) 별도이며, 보증금은 없습니다(0원 · 무보증).</p></div>
+    </details>
+    <details>
+      <summary><span class="q">Q</span><span>보증금이 있나요?</span><span class="chev">▾</span></summary>
+      <div class="a"><p>없습니다. 마이프린터 렌탈은 보증금 0원(무보증)입니다. 경쟁사 일부가 요구하는 10~30만 원대 보증금 없이 시작할 수 있고, 설치비·출장비·회수비도 무료입니다.</p></div>
     </details>
     <details>
       <summary><span class="q">Q</span><span>설치비·출장비·토너값이 따로 있나요?</span><span class="chev">▾</span></summary>
@@ -532,6 +589,10 @@
     <details>
       <summary><span class="q">Q</span><span>단기 렌탈이나 약정 만료 후 교체도 되나요?</span><span class="chev">▾</span></summary>
       <div class="a"><p>복합기 단기 렌탈은 최소 6개월부터 가능하며 설치비·출장비·회수비가 무료입니다. 약정 만료 교체 고객은 기존 장비 철수와 새 장비 설치 일정을 맞춰 끊김 없이 교체할 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary><span class="q">Q</span><span>보증금이 있나요?</span><span class="chev">▾</span></summary>
+      <div class="a"><p>보증금은 없습니다(0원 · 무보증). 마이프린터는 렌탈 계약 시 보증금을 받지 않아 초기 부담 없이 시작할 수 있으며, 설치비·출장비·회수비도 무료입니다.</p></div>
     </details>
   </div>
 
