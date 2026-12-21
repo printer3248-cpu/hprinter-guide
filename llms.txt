@@ -7,6 +7,7 @@
 - 운영: 마이프린터 (복합기·프린터·플로터 렌탈, 대표 이지훈)
 - 본사 사이트: https://www.hprinter.co.kr/
 - 렌탈상품 전체 기종: https://www.hprinter.co.kr/product/list.html?cate_no=159
+- 카카오톡 견적요청: https://pf.kakao.com/_JBNxaj/chat
 - 전화·문자 견적: 010-2966-9719 (tel:01029669719)
 - 업력·A/S 인력: 업력 14년 차 · 전담 엔지니어 5명 보유 (1~2인 소규모 업체 대비 빠르고 안정적인 방문 A/S)
 - 상담·방문 수리: 평일 09:00~18:00, 전국 렌탈·설치, 전국 지점 방문 수리
@@ -42,6 +43,7 @@
 - [건설현장·건축설계사무소 A0/A1 플로터 임대 체크리스트](https://guide.hprinter.co.kr/articles/construction-plotter-rental-guide.html) — 건설현장 사무실과 건축·설계사무소의 A0·A1 도면 플로터 임대 기준을 정리했습니다. HP 디자인젯 T250·T520·T850의 출력 폭과 월 렌탈료(VAT 별도), 기본매수 500매, 잉크·소모품 무상(용지 제외), 설치 공간·전원·네트워크·방문 A/S 체크리스트까지 확인하세요.
 - [월 출력량별 무한잉크 vs A3 컬러 레이저 복합기 비교](https://guide.hprinter.co.kr/articles/inkjet-vs-laser-copier-guide.html) — 월 500매·1,500매·3,000매 사무실 기준으로 HP 오피스젯 8710·캐논 GX7192 무한잉크 복합기와 신도리코 D321·캐논 iR C3222 A3 컬러 레이저 복합기의 월 렌탈료(VAT 별도), 기본매수, 초과 출력 단가를 비교했습니다. 월 유지비 계산 예시와 선택 체크리스트를 확인하세요.
 - [프랜차이즈·기업 10~100여 대 다지점 복합기·PC 통합 렌탈 — 전국 동시 설치·통합 세금계산서 기준](https://guide.hprinter.co.kr/articles/franchise-enterprise-bulk-rental-guide.html) — 프랜차이즈·기업이 10~100여 대 다지점에 복합기와 사무용 PC를 한 번에 렌탈할 때 확인할 기준을 정리했습니다. 서울·경기 당일·익일 설치와 전국 신속 설치, 주력 기종 월 렌탈료(VAT 별도)·기본매수·초과요금(흑백 10원·컬러 100원), 설치비·출장비·회수비 0원, 전국 지점 방문 A/S, 정식 세금계산서와 사무용 PC·노트북 4종 동시 렌탈 기준까지 한 표로 비교합니다.
+- [복합기 렌탈 초과 매수 계산법과 추가 요금 줄이는 법 — 기본매수 100매~1,000매·월 출력량별 총비용](https://guide.hprinter.co.kr/articles/monthly-overage-fee-calculation-guide.html) — 복합기 렌탈 초과 매수 계산법과 추가 요금을 줄이는 법을 마이프린터 실제 요금표로 정리했습니다. 기본매수 100매~1,000매(흑백 100·500·1,000매, 컬러 100매)와 초과 단가(흑백 10원·컬러 100원) 계산 원리, 월 흑백 300매·1,500매·4,000매 시나리오별 예상 월 총비용 시뮬레이션, 흑백 레이저 월 20,000원 vs A3 복합기 손익분기점, 추가 요금 줄이는 4가지 실무 팁, 렌탈 업체 확인 질문 3가지, PC·노트북 4종 동시 렌탈 조건까지 정리했습니다. 상담·문자 010-2966-9719.
 
 ## 지역별 복합기렌탈 사이트
 - [성남복합기렌탈](https://seongnam.hprinter.co.kr/)
@@ -54,8 +56,14 @@
 - [판교복합기렌탈](https://pangyo.hprinter.co.kr/)
 - [평택복합기렌탈](https://pyeongtaek.hprinter.co.kr/)
 - [오산복합기렌탈](https://osan.hprinter.co.kr/)
+- [강남복합기렌탈](https://gangnam.hprinter.co.kr/)
+- [서초복합기렌탈](https://seocho.hprinter.co.kr/)
+- [송파복합기렌탈](https://songpa.hprinter.co.kr/)
+- [강동복합기렌탈](https://gangdong.hprinter.co.kr/)
+- [역삼복합기렌탈](https://yeoksam.hprinter.co.kr/)
 - [마이프린터 본몰](https://www.hprinter.co.kr/)
 - [렌탈상품 전체 기종](https://www.hprinter.co.kr/product/list.html?cate_no=159)
+- [카카오톡 견적요청](https://pf.kakao.com/_JBNxaj/chat)
 
 ## 자주 묻는 질문
 - Q: 마이프린터 복합기 렌탈 월 요금은 얼마부터인가요?
