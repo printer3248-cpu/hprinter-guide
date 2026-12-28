@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준 | 마이프린터 가이드</title>
+<meta name="description" content="복합기 팩스 연결(일반 전화선 PSTN·인터넷 전화 VoIP)과 팩스 옵션(월 10,000원·VAT 별도), PC 팩스, 스캔-투-메일(SMTP·SSL·앱 비밀번호), 스캔-투-폴더(SMB v2/v3·Windows 11 공유폴더 권한·방화벽), Mac(AirPrint·SMB) 연동 설정과 팩스 끊김·SMB 스캔 실패·네이버/구글 SMTP 차단·Mac 드라이버 누락 등 송수신 오류 해결표를 정리했습니다. 주력 11종 월 렌탈료·기본매수(캐논 흑백 소형 20,000원·엡손 L6191 25,000원~·교세라 5526 40,000원·신도리코 D321 50,000원·캐논 iR C3222 80,000원·신도리코 D450 100,000원), 서울·경기 당일·익일 설치와 전국 신속 설치, 초기 설치비·출장비·회수비 0원, 보증금 0원(무보증), 정품 토너·소모품 무상(용지 제외), 전국 지점 방문 A/S(평일 09:00~18:00, 낮 12시 이전 접수 당일·이후 익일, 수리 지연 시 대체기 교체), 정식 세금계산서, 월 출력량별 예상 월 총비용 시뮬레이션(VAT 별도·포함), 사무용 PC·노트북 4종 동시 렌탈, 업체 확인 3가지 질문과 도입 체크리스트까지 담았습니다. 상담·문자 010-2966-9719.">
+<meta name="keywords" content="복합기 팩스 설정, 복합기 팩스 연결, 팩스 옵션 1만원, 인터넷 전화 팩스, VoIP 팩스, PSTN 팩스, PC 팩스, 팩스 송신 오류, 팩스 끊김 해결, 팩스 수신 안됨, 스캔-투-메일 설정, 스캔-투-메일 오류, SMTP 설정, 네이버 SMTP, 구글 앱 비밀번호, SMTP 차단, 스캔-투-폴더, SMB 공유폴더, SMB v2, SMB v3, SMB1 차단, Windows 11 공유폴더, 공유폴더 권한, 방화벽 445 포트, 스캔 실패 해결, Mac 복합기 연결, AirPrint 복합기, macOS 드라이버, 맥 스캔, Mac SMB 공유폴더, 복합기 스캔 설정, 300dpi 스캔, 검색가능 PDF, 복합기 월 렌탈료, 엡손 L6191, HP 오피스젯 8710, 캐논 iR C3222, 신도리코 D321, 캐논 흑백 레이저 소형 프린터, 서울·경기 당일 설치, 전국 신속 설치, 초기 설치비 0원, 보증금 0원, 방문 A/S, 세금계산서, 마이프린터">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="마이프린터">
+<meta name="msvalidate.01" content="826EBB0CC29E3A2448D078DC29265871" />
+<link rel="canonical" href="https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="마이프린터 복합기·플로터 렌탈 가이드">
+<meta property="og:title" content="복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준 | 마이프린터 가이드">
+<meta property="og:description" content="복합기 팩스 연결(일반 전화선 PSTN·인터넷 전화 VoIP)과 팩스 옵션(월 10,000원·VAT 별도), PC 팩스, 스캔-투-메일(SMTP·SSL·앱 비밀번호), 스캔-투-폴더(SMB v2/v3·Windows 11 공유폴더 권한·방화벽), Mac(AirPrint·SMB) 연동 설정과 팩스 끊김·SMB 스캔 실패·네이버/구글 SMTP 차단·Mac 드라이버 누락 등 송수신 오류 해결표를 정리했습니다. 주력 11종 월 렌탈료·기본매수(캐논 흑백 소형 20,000원·엡손 L6191 25,000원~·교세라 5526 40,000원·신도리코 D321 50,000원·캐논 iR C3222 80,000원·신도리코 D450 100,000원), 서울·경기 당일·익일 설치와 전국 신속 설치, 초기 설치비·출장비·회수비 0원, 보증금 0원(무보증), 정품 토너·소모품 무상(용지 제외), 전국 지점 방문 A/S(평일 09:00~18:00, 낮 12시 이전 접수 당일·이후 익일, 수리 지연 시 대체기 교체), 정식 세금계산서, 월 출력량별 예상 월 총비용 시뮬레이션(VAT 별도·포함), 사무용 PC·노트북 4종 동시 렌탈, 업체 확인 3가지 질문과 도입 체크리스트까지 담았습니다. 상담·문자 010-2966-9719.">
+<meta property="og:url" content="https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html">
+<meta property="og:image" content="https://guide.hprinter.co.kr/assets/img/canon-c3222.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준 | 마이프린터 가이드">
+<meta name="twitter:description" content="복합기 팩스 연결(일반 전화선 PSTN·인터넷 전화 VoIP)과 팩스 옵션(월 10,000원·VAT 별도), PC 팩스, 스캔-투-메일(SMTP·SSL·앱 비밀번호), 스캔-투-폴더(SMB v2/v3·Windows 11 공유폴더 권한·방화벽), Mac(AirPrint·SMB) 연동 설정과 팩스 끊김·SMB 스캔 실패·네이버/구글 SMTP 차단·Mac 드라이버 누락 등 송수신 오류 해결표를 정리했습니다. 주력 11종 월 렌탈료·기본매수(캐논 흑백 소형 20,000원·엡손 L6191 25,000원~·교세라 5526 40,000원·신도리코 D321 50,000원·캐논 iR C3222 80,000원·신도리코 D450 100,000원), 서울·경기 당일·익일 설치와 전국 신속 설치, 초기 설치비·출장비·회수비 0원, 보증금 0원(무보증), 정품 토너·소모품 무상(용지 제외), 전국 지점 방문 A/S(평일 09:00~18:00, 낮 12시 이전 접수 당일·이후 익일, 수리 지연 시 대체기 교체), 정식 세금계산서, 월 출력량별 예상 월 총비용 시뮬레이션(VAT 별도·포함), 사무용 PC·노트북 4종 동시 렌탈, 업체 확인 3가지 질문과 도입 체크리스트까지 담았습니다. 상담·문자 010-2966-9719.">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://guide.hprinter.co.kr/#organization",
+      "name": "마이프린터",
+      "alternateName": [
+        "마이프린터",
+        "hprinter",
+        "마이 프린터",
+        "복합기렌탈 마이프린터"
+      ],
+      "description": "마이프린터 — 업력 14년 차 · 전담 엔지니어 5명 보유 (1~2인 소규모 업체 대비 빠르고 안정적인 방문 A/S)",
+      "taxID": "135-24-94547",
+      "sameAs": [
+        "https://www.hprinter.co.kr/",
+        "https://hprinter.tistory.com/",
+        "https://guide.hprinter.co.kr/",
+        "https://place.map.kakao.com/227769123",
+        "https://pf.kakao.com/_JBNxaj/chat"
+      ],
+      "knowsAbout": [
+        "복합기 렌탈",
+        "복사기 임대",
+        "프린터 렌탈",
+        "플로터 렌탈",
+        "A3 컬러 복합기",
+        "사무용 컴퓨터 렌탈",
+        "방문 유지보수",
+        "토너 무상 지원"
+      ],
+      "url": "https://www.hprinter.co.kr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://guide.hprinter.co.kr/assets/logo.jpg"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://guide.hprinter.co.kr/assets/logo.jpg",
+        "width": 208,
+        "height": 114
+      },
+      "telephone": "+82-10-2966-9719",
+      "email": "hprinter@naver.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "세류동 460-20",
+        "addressLocality": "수원시 권선구",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00",
+          "description": "상담·방문 수리 시간 (평일 09:00~18:00, 낮 12시 이전 접수 건 당일 방문·낮 12시 이후 접수 건 익일 방문, 전국 지점 방문 수리)"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "priceRange": "월 20,000원 ~ 100,000원 (VAT 별도 · 소량 입문형 컬러 엡손 L6191 월 25,000원~)"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://guide.hprinter.co.kr/#website",
+      "url": "https://guide.hprinter.co.kr/",
+      "name": "마이프린터 복합기·플로터 렌탈 가이드",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://guide.hprinter.co.kr/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "마이프린터 복합기·플로터 렌탈 가이드",
+          "item": "https://guide.hprinter.co.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "팩스·스캔·SMB 세팅",
+          "item": "https://guide.hprinter.co.kr/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준",
+          "item": "https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html#article",
+      "headline": "복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준",
+      "description": "복합기 팩스 연결(일반 전화선 PSTN·인터넷 전화 VoIP)과 팩스 옵션(월 10,000원·VAT 별도), PC 팩스, 스캔-투-메일(SMTP·SSL·앱 비밀번호), 스캔-투-폴더(SMB v2/v3·Windows 11 공유폴더 권한·방화벽), Mac(AirPrint·SMB) 연동 설정과 팩스 끊김·SMB 스캔 실패·네이버/구글 SMTP 차단·Mac 드라이버 누락 등 송수신 오류 해결표를 정리했습니다. 주력 11종 월 렌탈료·기본매수(캐논 흑백 소형 20,000원·엡손 L6191 25,000원~·교세라 5526 40,000원·신도리코 D321 50,000원·캐논 iR C3222 80,000원·신도리코 D450 100,000원), 서울·경기 당일·익일 설치와 전국 신속 설치, 초기 설치비·출장비·회수비 0원, 보증금 0원(무보증), 정품 토너·소모품 무상(용지 제외), 전국 지점 방문 A/S(평일 09:00~18:00, 낮 12시 이전 접수 당일·이후 익일, 수리 지연 시 대체기 교체), 정식 세금계산서, 월 출력량별 예상 월 총비용 시뮬레이션(VAT 별도·포함), 사무용 PC·노트북 4종 동시 렌탈, 업체 확인 3가지 질문과 도입 체크리스트까지 담았습니다. 상담·문자 010-2966-9719.",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://guide.hprinter.co.kr/assets/img/canon-c3222.png"
+        }
+      ],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@id": "https://guide.hprinter.co.kr/#organization"
+      },
+      "publisher": {
+        "@id": "https://guide.hprinter.co.kr/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html"
+      },
+      "inLanguage": "ko-KR",
+      "articleSection": "팩스·스캔·SMB 세팅",
+      "keywords": "복합기 팩스 설정, 복합기 팩스 연결, 팩스 옵션 1만원, 인터넷 전화 팩스, VoIP 팩스, PSTN 팩스, PC 팩스, 팩스 송신 오류, 팩스 끊김 해결, 팩스 수신 안됨, 스캔-투-메일 설정, 스캔-투-메일 오류, SMTP 설정, 네이버 SMTP, 구글 앱 비밀번호, SMTP 차단, 스캔-투-폴더, SMB 공유폴더, SMB v2, SMB v3, SMB1 차단, Windows 11 공유폴더, 공유폴더 권한, 방화벽 445 포트, 스캔 실패 해결, Mac 복합기 연결, AirPrint 복합기, macOS 드라이버, 맥 스캔, Mac SMB 공유폴더, 복합기 스캔 설정, 300dpi 스캔, 검색가능 PDF, 복합기 월 렌탈료, 엡손 L6191, HP 오피스젯 8710, 캐논 iR C3222, 신도리코 D321, 캐논 흑백 레이저 소형 프린터, 서울·경기 당일 설치, 전국 신속 설치, 초기 설치비 0원, 보증금 0원, 방문 A/S, 세금계산서, 마이프린터",
+      "wordCount": 6454,
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "복합기 렌탈"
+        },
+        {
+          "@type": "Thing",
+          "name": "프린터 렌탈"
+        },
+        {
+          "@type": "Thing",
+          "name": "팩스·스캔·SMB 세팅"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://guide.hprinter.co.kr/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://guide.hprinter.co.kr/articles/copier-fax-scan-email-smb-setup-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "복합기 팩스는 일반 전화선(PSTN)과 인터넷 전화(VoIP) 중 어느 쪽이 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 전화선(PSTN)이 팩스 신호를 그대로 보내 안정성이 가장 높습니다. 인터넷 전화(VoIP)는 통신사·요금제가 팩스(T.38)를 지원하면 쓸 수 있지만, 요금제에 따라 팩스가 아예 안 되거나 끊김이 생길 수 있어 설치 전에 통신사에 지원 여부를 확인해야 합니다. 지원되지 않으면 PSTN 회선으로 전환하거나 별도 팩스 회선을 신청하는 것이 해결책입니다. 마이프린터 팩스 옵션은 월 10,000원(VAT 별도)이며 통신사 회선 이용료는 별도입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "팩스 옵션 비용은 얼마이고 PC 팩스도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "팩스 옵션은 월 10,000원(VAT 별도 · VAT 포함 11,000원) 추가이고, 2년 약정은 월 2만 원이 더해집니다(기본 3년 약정, 엡손 L6191은 5년 약정 기본). 팩스 옵션을 더한 월 요금은 엡손 L6191 35,000원·HP 오피스젯 8710 40,000원·교세라 5526 50,000원·신도리코 D321 60,000원·캐논 iR C3222 90,000원·캐논 iR C3226 100,000원·신도리코 D450·캐논 iR C3822 110,000원입니다(VAT 별도). PC 팩스는 복합기에 PC-FAX 드라이버를 설치해 PC 문서를 종이 출력 없이 팩스로 보내는 기능이며, 기종·OS별 지원을 상담에서 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스캔-투-메일이 안 될 때 가장 먼저 확인할 것은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 메일 서비스에서 앱 비밀번호를 발급해 복합기에 등록했는지 ② 환경설정의 POP3/SMTP 사용이 '사용함'인지 ③ 포트를 465(SSL/TLS) 또는 587(STARTTLS)로 맞췄는지(25번 포트는 차단되는 경우가 많음) ④ 스캔 파일이 메일 용량 제한을 넘지 않는지를 확인합니다. 네이버는 POP3/SMTP 사용 설정과 앱 비밀번호, 구글은 2단계 인증 후 앱 비밀번호가 필요합니다. 그래도 안 되면 기기 화면의 오류 코드를 적어 010-2966-9719로 접수하면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스캔-투-폴더(SMB)가 갑자기 안 되면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대개 ① 스캔 받는 PC가 꺼졌거나 절전에 들어간 경우 ② PC IP가 바뀐 경우 ③ PC 계정 비밀번호를 바꾼 경우 ④ 네트워크 프로필이 '공용'으로 바뀌거나 방화벽이 파일 공유를 막은 경우입니다. PC 전원 옵션을 '절전 안 함'으로 두고, 공유기에서 IP 예약을 걸고, 공유 권한을 '변경(쓰기)'으로 설정하세요. Windows 11은 SMB1을 기본으로 끄므로 복합기의 SMB v2/v3 지원도 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mac(AirPrint)에서 인쇄는 되는데 스캔이 안 됩니다. 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AirPrint로 잡힌 프린터는 드라이버 없이 인쇄되지만 스캔 메뉴가 함께 나오지 않는 경우가 많습니다. 제조사 macOS 드라이버를 설치한 뒤 시스템 설정 > 프린터 및 스캐너에서 IP 탭으로 복합기 IP를 직접 추가하면 스캔 앱(TWAIN)·팩스 드라이버를 쓸 수 있습니다. 여러 장을 폴더에 모으는 스캔은 Mac 파일 공유를 켜고 '읽기 및 쓰기' 권한을 준 공유 폴더로 스캔-투-폴더(SMB)를 쓰는 편이 편합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A/S를 접수하면 언제 방문하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평일 09:00~18:00 운영하며, 낮 12시(정오) 이전 접수 건은 당일 방문, 낮 12시 이후 접수 건은 익일 방문합니다. 전화·원격으로 증상을 먼저 확인한 뒤 기사가 방문하고, 수리가 오래 걸릴 경우 대체기 교체를 지원합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "업력과 방문 A/S 인력은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마이프린터는 업력 14년 차 복합기 렌탈 업체로, 전담 엔지니어 5명을 보유하고 있습니다. 대부분 1~2인 소규모로 운영되어 A/S 대응이 늦어지는 업체와 달리 직원이 많아 빠르고 안정적인 방문 A/S가 가능합니다. A/S는 평일 09:00~18:00에 운영하며, 낮 12시(정오) 이전 접수 건은 당일 방문, 이후 접수 건은 익일 방문합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "토너·소모품은 어떻게 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정품 토너·잉크·드럼 등 소모품은 렌탈료에 포함되어 무상으로 지원합니다(용지 제외). 기본은 택배로 발송하고, 급한 경우 직접 방문해 전달합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단기 렌탈이나 약정 만료 후 교체도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "복합기 단기 렌탈은 최소 6개월부터 가능하며 설치비·출장비·회수비가 무료입니다. 약정 만료 교체 고객은 기존 장비 철수와 새 장비 설치 일정을 맞춰 끊김 없이 교체할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보증금은 없습니다(0원 · 무보증). 마이프린터는 렌탈 계약 시 보증금을 받지 않아 초기 부담 없이 시작할 수 있으며, 설치비·출장비·회수비도 무료입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 마이프린터 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZV12S2197"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EZV12S2197');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hours">평일 09:00 ~ 18:00 <span class="dot">·</span> 전국 렌탈·설치 <span class="dot">·</span> 전국 지점 방문 수리</span>
+    <span>상담·문자 견적 <a href="tel:01029669719">010-2966-9719</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="마이프린터 복합기·플로터 렌탈 가이드 홈">
+      <img src="/assets/logo.jpg" alt="마이프린터 로고" width="208" height="114">
+      <span class="badge">렌탈 가이드</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">가이드 홈</a>
+      <a href="/articles/hospital-printer-rental-guide.html">병원·의원</a>
+      <a href="/articles/construction-plotter-rental-guide.html">건설·플로터</a>
+      <a href="/articles/franchise-enterprise-bulk-rental-guide.html">프랜차이즈</a>
+      <a href="/articles/monthly-overage-fee-calculation-guide.html">초과 매수</a>
+      <a href="/articles/inkjet-vs-laser-copier-guide.html">무한잉크 vs A3</a>
+      <a href="/articles/a3-vs-a4-copier-consumables-as-guide.html">A3 vs A4</a>
+      <a href="/articles/interior-design-office-copier-rental-guide.html">인테리어·디자인</a>
+      <a href="/articles/church-religious-organization-copier-rental-guide.html">교회·종교기관</a>
+      <a href="/#prices">기종·요금표</a>
+    </nav>
+    <a class="header-cta" href="tel:01029669719">010-2966-9719</a>
+  </div>
+</header>
+
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="/">가이드 홈</a></li>
+      <li><a href="/#guides">가이드</a></li>
+      <li aria-current="page">팩스·스캔·SMB 세팅</li>
+    </ol>
+  </div>
+</nav>
+<header class="article-head">
+  <div class="wrap">
+    <span class="eyebrow">팩스·스캔·SMB 세팅 가이드</span>
+    <h1>복합기 팩스·스캔-투-메일·공유폴더(SMB) 세팅과 송수신 오류 해결 가이드 — PC 팩스·Mac 연동·월 비용 기준</h1>
+    <p class="lead">복합기에서 팩스가 끊기고, 스캔한 파일이 메일로 오지 않고, 공유폴더에 저장이 안 되는 이유는 대부분 기기 고장이 아니라 회선·계정·권한 설정입니다. 일반 전화선(PSTN)과 인터넷 전화(VoIP)의 차이, 팩스 옵션(월 10,000원·VAT 별도)과 PC 팩스, 스캔-투-메일(SMTP)·스캔-투-폴더(SMB)·Mac(AirPrint) 세팅 방법과 송수신 오류 해결표, 팩스 옵션을 더한 월 비용 기준을 마이프린터 요금표로 정리했습니다.</p>
+    <div class="article-meta">
+      <span>발행 <b>2026-12-28</b></span>
+      <span>업데이트 <b>2026-12-28</b></span>
+      <span>작성 <b>마이프린터</b></span>
+      <span>읽는 시간 <b>16분</b></span>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap article-layout">
+  <article class="article-body">
+    <section class="summary-box" aria-label="핵심 요약">
+      <h2>핵심 요약</h2>
+      <ul>
+      <li>팩스 회선 — 일반 전화선(PSTN)은 전화선을 그대로 꽂아 쓰는 방식이라 가장 안정적이고, 인터넷 전화(VoIP)는 통신사·요금제에 따라 팩스(T.38)를 지원하지 않거나 끊김이 생길 수 있어 설치 전에 통신사에 팩스 지원 여부를 확인해야 합니다. 마이프린터 팩스 옵션은 월 10,000원(VAT 별도)이며, PC에서 보내는 PC 팩스와 수신 팩스의 메일·폴더 전달은 기종별 지원 방식을 상담에서 확인합니다.</li>
+      <li>스캔 방식 — 스캔-투-메일(SMTP)은 메일 계정의 SMTP 서버·포트(465 SSL/TLS·587 STARTTLS)와 앱 비밀번호를 등록해 어디서나 받을 수 있고, 스캔-투-폴더(SMB)는 사무실 PC 공유 폴더에 바로 저장해 대용량·민감 문서에 맞습니다. SMB v2/v3 환경에서는 Windows 11 공유폴더 권한·전용 계정·방화벽(파일 및 프린터 공유)·PC 고정 IP를 함께 세팅합니다.</li>
+      <li>Mac 연동 — Mac(macOS)은 AirPrint로 드라이버 없이 인쇄하거나 제조사 macOS 드라이버·스캔 앱으로 세부 설정과 스캔을 씁니다. 스캔-투-폴더는 Mac에서도 SMB 공유폴더(읽기 및 쓰기 권한)로 열어 두면 복합기가 맥 공유 폴더에 바로 저장합니다.</li>
+      <li>송수신 오류 해결 — 팩스 끊김·송신 실패는 회선(VoIP)·송신 번호·수신 측 상태로 나눠 점검하고, SMB 스캔 실패는 SMB1 차단·계정·공유 권한·방화벽·PC 절전을, 메일 발송 실패는 SMTP 인증(네이버·구글 앱 비밀번호, POP3/SMTP 사용 설정)을 확인합니다. 해결되지 않으면 방문 A/S(평일 09:00~18:00, 낮 12시 이전 접수 당일 방문·이후 익일 방문, 수리 지연 시 대체기 교체)로 접수합니다.</li>
+      <li>요금 기준 — 주력 11종 월 렌탈료(캐논 흑백 레이저 소형 20,000원·엡손 L6191 25,000원~·HP 오피스젯 8710 30,000원·캐논 GX7192 35,000원·교세라 5526 40,000원·신도리코 D321 50,000원·리코 C2000 70,000원·캐논 iR C3222 80,000원·캐논 iR C3226 90,000원·신도리코 D450 100,000원·캐논 iR C3822 100,000원)에 팩스 옵션 월 10,000원(VAT 별도)이 더해집니다. 초기 설치비·출장비·회수비 0원, 보증금 0원(무보증), 정품 토너·소모품 무상(용지 제외), 기본매수 초과 흑백 장당 10원·컬러 장당 100원, 3년 약정 기본(2년 약정 월 2만 원 추가·엡손 L6191은 5년 약정 기본), 정식 세금계산서 발행이 기준입니다.</li>
+      <li>월 비용 예시 — 일반 사무실 기준 컬러 비중 20%(흑백 80%·컬러 20%)로 월 1,000매(흑백 800·컬러 200)는 엡손 L6191 52,000원·교세라 5526 57,000원·신도리코 D321 60,000원·캐논 iR C3222 90,000원이고, 팩스 옵션(10,000원)을 더하면 62,000원·67,000원·70,000원·100,000원입니다. 월 3,000매·10,000매와 VAT 포함 금액은 본문 표에서 확인할 수 있습니다. 사무용 PC·노트북 4종(최소 2년 약정, 3년 약정 시 월 5,000원 할인, PC 모니터 추가 월 10,000원)도 같은 계약으로 렌탈합니다. 상담·문자 010-2966-9719.</li>
+      </ul>
+    </section>
+
+<section class="std-box" aria-label="공통 운영 기준">
+  <h2>공통 운영 기준 — A/S·토너·대체기·단기 렌탈</h2>
+  <ul>
+      <li><b>A/S 방문</b> — 평일 09:00~18:00 운영. 낮 12시(정오) 이전 접수 건은 당일 방문, 낮 12시 이후 접수 건은 익일 방문.</li>
+      <li><b>업력·방문 A/S 인력</b> — 업력 14년 차 · 전담 엔지니어 5명 보유. 대부분 1~2인 소규모 업체와 달리 직원이 많아 빠르고 안정적인 방문 A/S가 가능합니다.</li>
+      <li><b>토너·소모품</b> — 기본 택배 발송, 긴급 시 직접 방문 전달. 정품 토너·잉크·드럼 등 소모품 무상 지원(용지 제외).</li>
+      <li><b>대체기 지원</b> — 수리가 오래 걸릴 경우 대체기 교체 지원.</li>
+      <li><b>복합기 단기 렌탈</b> — 최소 6개월부터 가능. 설치비·출장비·회수비 무료.</li>
+      <li><b>약정 만료 교체</b> — 기존 장비 철수·새 장비 설치 일정을 맞춰 끊김 없이 교체 가능.</li>
+      <li><b>보증금</b> — 없음 (0원 · 무보증). 렌탈 계약 시 보증금을 받지 않으며, 경쟁사 일부가 요구하는 10~30만 원대 보증금 부담이 없습니다.</li>
+  </ul>
+</section>
+
+<section id="fax-line">
+<h2>팩스 연결의 기본 — 일반 전화선(PSTN) vs 인터넷 전화(VoIP), 팩스 옵션(월 10,000원·VAT 별도)과 PC 팩스</h2>
+<p><strong>팩스가 안 된다</strong>는 문의 가운데 복합기 고장인 경우는 생각보다 적습니다. 원인은 대개 <strong>회선(일반 전화선·인터넷 전화)</strong>, <strong>송신 번호·수신 설정</strong>, <strong>수신 측 상태</strong> 세 갈래로 나뉩니다. 팩스는 메일처럼 인터넷을 타지 않고 <strong>전화망 위에서 실시간으로 신호를 주고받는 방식</strong>이라, 회선 종류와 통신사 정책에 따라 안정성이 크게 달라집니다.</p>
+    <h3>① 일반 전화선(PSTN) — 전화선을 그대로 꽂으면 가장 안정적</h3>
+    <p>기존 유선 전화선(아날로그 회선, PSTN)에 복합기의 팩스 포트(LINE)를 연결하는 방식입니다. 팩스 신호를 그대로 실어 보내기 때문에 <strong>송수신 호환성과 안정성이 가장 높습니다</strong>. 사무실에 대표번호 전화와 함께 팩스 회선이 있다면 그 회선으로 연결하고, 회선이 없다면 통신사에 팩스용 유선 회선을 신청해 설치한 뒤 복합기에 꽂으면 됩니다. 전화기와 병렬로 물려 쓸 때는 분배기·연장선을 과하게 늘리지 말고, 전화를 쓰는 중에는 팩스가 돌아가지 않는다는 점을 기억하면 됩니다.</p>
+    <h3>② 인터넷 전화(VoIP) — 통신사·요금제에 따라 지원 여부가 다릅니다</h3>
+    <p>인터넷 전화(VoIP)는 음성을 인터넷 패킷으로 압축해 보내는 방식입니다. 이 과정에서 팩스 신호가 일부 손실되어 <strong>송신 실패·중간 끊김·수신 불가</strong>가 생길 수 있습니다. 팩스를 지원하는 통신사·요금제(T.38 등 팩스 전송 지원)에서는 설정에 따라 쓸 수 있지만, 일부 요금제는 <strong>팩스 기능 자체를 제공하지 않습니다</strong>. 인터넷 전화를 쓰는 사무실이라면 설치 전에 ① 통신사·요금제가 팩스 지원인지 ② 인터넷 전화 단말(어댑터)에 팩스 설정이 있는지 ③ 회선 품질(속도·지연)이 안정적인지 확인하세요. 지원이 안 되면 그 번호는 <strong>PSTN 회선으로 전환하거나 별도 팩스 회선을 신청</strong>하는 것이 해결책입니다.</p>
+    <h3>③ 팩스 옵션 — 월 10,000원(VAT 별도)</h3>
+    <p>마이프린터의 팩스 기능은 <strong>팩스 옵션 월 10,000원(VAT 별도)</strong>을 추가해 씁니다. 기본 약정은 3년이며 2년 약정은 월 2만 원이 추가됩니다(엡손 L6191은 5년 약정 기본). 팩스 옵션은 월 렌탈료에 더해지는 방식이고, <strong>통신사 회선 이용료는 별도</strong>입니다. 기종별로 팩스 지원 방식(팩스 포트 내장·옵션 보드 등)과 수신 팩스의 메일 전달·폴더 저장 지원 여부가 다르므로 상담에서 확인합니다.</p>
+    <h3>④ PC 팩스 — 종이 없이 PC에서 문서를 팩스로 보내기</h3>
+    <p>복합기에 <strong>PC 팩스(PC-FAX) 드라이버</strong>를 설치하면 한글·엑셀·PDF 문서를 인쇄하듯 팩스로 보낼 수 있습니다. 종이에 뽑아 넣지 않아도 되고, 여러 건을 한 번에 걸어 두고 발송 결과를 확인할 수 있어 계약서·발주서·거래명세서를 팩스로 주고받는 사무실에 편합니다. 발신 번호가 등록되어 있어야 하고, 드라이버 지원은 기종·OS별로 다르므로 설치 당일 Windows·macOS에 맞춰 세팅합니다. 대량 발송 전에는 수신 번호 목록을 한 번 더 확인하세요.</p>
+    <h3>⑤ 팩스 비용은 어떻게 계산되나</h3>
+    <p>팩스 관련 비용은 ① 월 렌탈료 ② 팩스 옵션 월 10,000원(VAT 별도) ③ 통신사 회선 이용료(별도)로 나뉩니다. 아래 표 2는 팩스 옵션을 붙일 때의 월 비용 구조를 정리한 것이고, 팩스 옵션을 포함한 기종별 월 요금 예시는 본문 표 12에서 확인할 수 있습니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 1. 팩스 연결 방식별 특징과 준비물</caption>
+    <thead><tr><th scope="col">연결 방식</th><th scope="col">어떻게 연결하나</th><th scope="col">장점</th><th scope="col">주의점 · 준비물</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">일반 전화선 (PSTN)</th><td>복합기 팩스 포트(LINE)에 유선 전화선 연결</td><td>팩스 신호를 그대로 전송해 호환성·안정성이 가장 높음</td><td>유선 전화 회선(또는 팩스용 회선) 필요 · 전화기와 병렬 연결 시 분배기·연장선 최소화</td></tr>
+    <tr><th scope="row">인터넷 전화 (VoIP)</th><td>인터넷 전화 단말(어댑터)의 전화 포트에 연결</td><td>기존 인터넷 전화 번호를 팩스에 함께 사용</td><td>통신사·요금제의 팩스(T.38) 지원 확인 · 패킷 손실 시 끊김 → 미지원이면 PSTN 전환</td></tr>
+    <tr><th scope="row">PC 팩스 (팩스 드라이버)</th><td>복합기의 PC-FAX 드라이버를 PC에 설치해 인쇄하듯 발송</td><td>종이 출력 없이 PC 문서를 바로 팩스로 발송</td><td>팩스 옵션 필요 · 발신 번호 등록 · 기종·OS별 드라이버 지원 확인</td></tr>
+    <tr><th scope="row">수신 팩스 메일·폴더 전달</th><td>수신 팩스를 메일·공유 폴더·문서함에 저장</td><td>종이·토너를 줄이고 담당자에게 바로 전달</td><td>기종별 지원 여부 상담 확인 · 수신함 용량 관리</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 1은 팩스 연결 방식의 일반적인 기준입니다. 사무실에 어떤 회선이 들어와 있는지(일반 전화선·인터넷 전화·대표번호 분배)에 따라 연결 방법이 달라지므로 설치 전에 회선 종류와 번호를 알려 주세요.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 2. 팩스 옵션 비용·약정 구조 (VAT 별도)</caption>
+    <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">팩스 옵션</th><td>월 10,000원 추가 (VAT 별도 · VAT 포함 11,000원)</td><td>복합기 월 렌탈료에 더해짐 · 기종별 팩스 지원 방식은 상담 확인</td></tr>
+    <tr><th scope="row">기본 약정</th><td>3년</td><td>2년 약정은 월 2만 원 추가 · 엡손 L6191은 5년 약정 기본</td></tr>
+    <tr><th scope="row">통신사 회선 이용료</th><td>별도</td><td>일반 전화선(PSTN)·인터넷 전화(VoIP) 요금제에 따름</td></tr>
+    <tr><th scope="row">기본매수 초과 출력</th><td>흑백 장당 10원 · 컬러 장당 100원</td><td>HP 오피스젯 8710·캐논 GX7192 초과 요금은 상담 확인</td></tr>
+    <tr><th scope="row">설치비·출장비·회수비 / 보증금</th><td>0원 / 0원 (무보증)</td><td>초기 설치비·출장비·회수비 없음</td></tr>
+    <tr><th scope="row">방문 A/S</th><td>평일 09:00~18:00 · 낮 12시 이전 접수 당일 방문, 이후 익일 방문</td><td>수리 지연 시 대체기 교체 · 업력 14년 차·전담 엔지니어 5명 보유</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 2의 모든 금액은 부가세(VAT) 별도 기준이며, 팩스 옵션은 월 렌탈료에 10,000원을 더하는 방식입니다. 통신사 회선 이용료는 렌탈료에 포함되지 않습니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/hp-8710.jpg" alt="HP 오피스젯 8710 A4 컬러 무한잉크 복합기 실물 사진" width="500" height="500" loading="lazy"></div>
+      <figcaption>HP 오피스젯 8710 (월 30,000원 · 기본매수 500매 · VAT 별도). A4 컬러 인쇄·복사·스캔·팩스가 되는 무한잉크 복합기로, 팩스 옵션을 붙여 월 40,000원(VAT 별도)에 쓰는 소형 사무실용 기종입니다.</figcaption>
+    </figure>
+</section>
+
+<section id="scan-compare">
+<h2>스캔-투-메일 vs 스캔-투-폴더(SMB) vs PC 스캔 — 어떤 방식이 우리 사무실에 맞나</h2>
+<p>스캔한 문서를 받는 방법은 크게 세 가지입니다. 메일로 보내는 <strong>스캔-투-메일</strong>, 사무실 PC 공유 폴더에 저장하는 <strong>스캔-투-폴더(SMB)</strong>, PC에서 복합기를 불러오는 <strong>PC 스캔(스캔 드라이버·스캔 앱)</strong>입니다. 세 방식의 차이는 '받는 곳'과 '필요한 설정'에 있습니다.</p>
+    <h3>스캔-투-메일 — 메일 주소만 있으면 어디서나</h3>
+    <p>복합기 화면에서 주소록의 메일을 고르고 스캔하면 PDF가 메일로 옵니다. 거래처·부서·담당자에게 바로 보낼 수 있고, 사무실 밖이나 휴대폰에서도 확인할 수 있습니다. 대신 복합기에 발신용 메일 계정의 SMTP 정보와 앱 비밀번호를 등록해야 하고, 대용량 파일은 메일 서버 용량 제한에 걸릴 수 있습니다. 민감 문서는 발송 이력·주소록을 관리해야 합니다.</p>
+    <h3>스캔-투-폴더(SMB) — 사무실 PC 공유 폴더에 바로 저장</h3>
+    <p>복합기가 같은 네트워크의 PC 공유 폴더에 파일을 직접 씁니다. 문서 뭉치를 양면으로 스캔해 대용량 PDF로 보관하거나, 메일 발송이 제한된 망에서 스캔할 때 적합합니다. 스캔을 받을 PC가 켜져 있어야 하고, 공유 폴더 권한·전용 계정·방화벽·고정 IP를 맞춰야 합니다(표 6·7).</p>
+    <h3>PC 스캔(스캔 드라이버·스캔 앱) — PC에서 필요할 때 불러오기</h3>
+    <p>복합기에서 스캔 버튼을 누르는 대신 PC의 스캔 앱(TWAIN 드라이버)이나 macOS 이미지 캡처에서 스캔을 시작합니다. 미리보기·영역 지정·OCR(검색 가능 PDF) 등 세부 설정이 가능하지만, PC 앞에서 직접 조작해야 합니다.</p>
+    <h3>스캔 설정의 기본값 — 해상도·색상·양면·파일명</h3>
+    <p>해상도는 문서 종류에 따라 200~300dpi를 기준으로 잡고, 계약서·도장·서명·그래프처럼 글자와 색이 중요한 문서는 300dpi 컬러, 일반 보관용은 200dpi 흑백·양면이 용량과 품질의 균형점입니다. 파일 형식은 PDF를 기본으로 하고, 파일명은 '날짜_문서명_담당자'처럼 규칙을 정해 두면 나중에 찾기 쉽습니다. 양면 스캔은 ADF(자동 급지)가 있는 기종(캐논 iR C3222·C3226·C3822, 신도리코 D450, 엡손 L6191은 30매 ADF)에서 됩니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 3. 스캔-투-메일 · 스캔-투-폴더(SMB) · PC 스캔 비교</caption>
+    <thead><tr><th scope="col">항목</th><th scope="col">스캔-투-메일</th><th scope="col">스캔-투-폴더 (SMB)</th><th scope="col">PC 스캔 (드라이버·앱)</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">받는 곳</th><td>메일 주소 (어디서나 확인)</td><td>사무실 PC·NAS 공유 폴더</td><td>PC가 지정한 저장 위치</td></tr>
+    <tr><th scope="row">복합기에 등록할 것</th><td>SMTP 서버·포트·SSL/TLS·계정·앱 비밀번호·주소록</td><td>PC IP(고정)·공유 경로·전용 계정·비밀번호</td><td>PC에 드라이버·스캔 앱 설치</td></tr>
+    <tr><th scope="row">장점</th><td>거래처·담당자에게 즉시 전달, 외부에서도 확인</td><td>대용량·양면 문서 보관, 메일 제한 환경에서도 사용</td><td>미리보기·영역 지정·OCR 등 세부 설정, 추가 편집</td></tr>
+    <tr><th scope="row">제한</th><td>메일 서버 용량·발송 제한, 스팸 필터</td><td>PC가 켜져 있어야 함, 권한·방화벽 설정 필요</td><td>PC 앞에서 직접 조작, 대수만큼 드라이버 설치</td></tr>
+    <tr><th scope="row">어울리는 문서</th><td>계약서·견적서·거래명세서·증빙 (200~300dpi PDF)</td><td>문서 뭉치 양면 스캔·대용량 보관·내부 결재 자료</td><td>도표·그래프·사진 등 보정이 필요한 스캔</td></tr>
+    <tr><th scope="row">보안 포인트</th><td>발신 계정·주소록 관리, 전용 계정 사용</td><td>폴더별 접근 권한·전용 계정, 망 분리 환경에 맞음</td><td>PC 로그인 계정·저장 위치 관리</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 3은 세 방식의 일반적인 비교입니다. 한 사무실에서 스캔-투-메일과 스캔-투-폴더를 함께 켜 두고, 문서 종류에 따라 골라 쓰는 경우가 많습니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 4. 문서 유형별 권장 스캔 설정</caption>
+    <thead><tr><th scope="col">문서 유형</th><th scope="col">해상도</th><th scope="col">색상</th><th scope="col">양면 (ADF)</th><th scope="col">형식 · 파일명 예시</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">계약서·도장·서명 문서</th><td class="num">300dpi</td><td>컬러</td><td>양면</td><td>PDF · 2026-12-28_계약서_회사명</td></tr>
+    <tr><th scope="row">세금계산서·거래명세서·영수증</th><td class="num">200~300dpi</td><td>컬러 또는 흑백</td><td>단면·양면</td><td>PDF · 2026-12_거래명세서_거래처</td></tr>
+    <tr><th scope="row">신분증·증빙서류(등본·사업자등록증)</th><td class="num">300dpi</td><td>컬러</td><td>단면</td><td>PDF · 2026-12-28_증빙_성명</td></tr>
+    <tr><th scope="row">도면·그래프·발표자료</th><td class="num">300~400dpi</td><td>컬러</td><td>단면·양면</td><td>PDF · 2026-12-28_도면_프로젝트명</td></tr>
+    <tr><th scope="row">회의록·일반 문서·메모</th><td class="num">200dpi</td><td>흑백 또는 컬러</td><td>양면</td><td>PDF · 2026-12-28_회의록_부서</td></tr>
+    <tr><th scope="row">대량 보관 문서(연간 자료)</th><td class="num">200dpi</td><td>흑백</td><td>양면</td><td>PDF(용량 압축) · 연도_문서명</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">200dpi PDF는 용량이 작아 메일 첨부·대량 보관에 유리하고, 300dpi 컬러는 글씨·도장·도형 확인에 유리합니다. 검색 가능 PDF(OCR)가 필요하면 기종·드라이버 지원을 상담에서 확인하세요.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/gx7192.png" alt="캐논 GX7192 A4 컬러 무한잉크 복합기 실물 사진" width="500" height="434" loading="lazy"></div>
+      <figcaption>캐논 GX7192 (월 35,000원 · 기본매수 500매 · VAT 별도). 잉크탱크 방식 A4 컬러 복합기로, 팩스·스캔을 쓰는 소형 사무실에서 팩스 옵션을 붙여 월 45,000원(VAT 별도)에 쓸 수 있습니다.</figcaption>
+    </figure>
+</section>
+
+<section id="scan-to-email">
+<h2>스캔-투-메일 세팅 5단계 — SMTP 서버·포트(465 SSL/587 TLS)·앱 비밀번호와 주요 메일 서비스 설정</h2>
+<p>스캔-투-메일은 복합기가 <strong>보내는 메일(SMTP)</strong>로 직접 메일을 발송하는 방식입니다. 받는 메일(POP3·IMAP) 설정이 아니라 <strong>SMTP 계정</strong>을 복합기에 등록해야 하며, 2단계 인증을 쓰는 메일은 로그인 비밀번호 대신 <strong>앱 비밀번호</strong>가 필요합니다.</p>
+    <h3>1단계 — 발신 전용 계정을 정합니다</h3>
+    <p>직원 개인 메일 대신 <strong>'스캔 발신 전용' 계정</strong>(예: 회사 도메인 메일의 scan@… 또는 별도 메일 계정)을 두면 누가 보냈는지 분명하고, 담당자가 바뀌어도 비밀번호를 한 곳에서 관리할 수 있습니다. 회사 도메인 메일·네이버·구글(Gmail)·다음 모두 SMTP를 제공합니다.</p>
+    <h3>2단계 — 메일 서비스에서 SMTP 사용 설정과 앱 비밀번호를 만듭니다</h3>
+    <p>네이버 메일은 <strong>메일 환경설정의 POP3/IMAP 설정에서 'POP3/SMTP 사용'을 '사용함'으로</strong> 바꾸고, 2단계 인증을 켠 경우 <strong>앱 비밀번호</strong>를 발급합니다. 구글은 2단계 인증을 켠 뒤 <strong>앱 비밀번호(16자리)</strong>를 만들어야 SMTP 로그인이 됩니다. 다음·카카오 메일도 POP3/SMTP 사용 설정과 앱 비밀번호가 필요합니다. 회사 도메인·Microsoft 365는 관리자가 SMTP 인증(SMTP AUTH)을 허용했는지 확인해야 합니다.</p>
+    <h3>3단계 — 복합기 관리자 설정에 SMTP 정보를 등록합니다</h3>
+    <p>복합기 관리자(웹 화면 또는 기기 화면)의 스캔-투-메일 설정에 <strong>SMTP 서버 주소·포트·보안(SSL/TLS)·계정·비밀번호·발신 주소·발신자 이름</strong>을 넣습니다. 포트는 <strong>465(SSL/TLS) 또는 587(STARTTLS)</strong>를 쓰고, 기기 화면에 'SSL'·'TLS' 항목이 있으면 켜 줍니다. 25번 포트는 인터넷 사업자·메일 서비스가 막는 경우가 많아 피합니다.</p>
+    <h3>4단계 — 주소록에 자주 쓰는 대상을 등록합니다</h3>
+    <p>부서·거래처·담당자 메일을 복합기 주소록에 등록해 두면 스캔할 때 화면에서 두 번에 고를 수 있습니다. 그룹 주소록으로 묶어 두면 팀 단위 발송도 간단합니다.</p>
+    <h3>5단계 — 테스트 스캔으로 수신을 확인합니다</h3>
+    <p>본인 메일로 테스트 스캔을 보내 도착 여부·첨부 파일·발신자를 확인합니다. 보내지 않으면 본문 표 9의 오류 해결표에서 증상을 찾아 점검합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 5. 주요 메일 서비스 SMTP 설정 참고값 (설치 당일 최신 설정 확인)</caption>
+    <thead><tr><th scope="col">메일 서비스</th><th scope="col">SMTP 서버</th><th scope="col">포트 · 보안</th><th scope="col">로그인</th><th scope="col">확인할 점</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">네이버 메일</th><td>smtp.naver.com</td><td>465 SSL/TLS (또는 587 STARTTLS)</td><td>네이버 아이디 · 비밀번호(2단계 인증 시 앱 비밀번호)</td><td>메일 환경설정 &gt; POP3/IMAP 설정에서 'POP3/SMTP 사용: 사용함' · 해외 로그인 차단 시 예외 확인</td></tr>
+    <tr><th scope="row">구글 (Gmail·Google Workspace)</th><td>smtp.gmail.com</td><td>587 STARTTLS (또는 465 SSL/TLS)</td><td>구글 계정 · 앱 비밀번호</td><td>2단계 인증 필수 · 앱 비밀번호는 2단계 인증 후 발급</td></tr>
+    <tr><th scope="row">다음·카카오 메일</th><td>smtp.daum.net</td><td>465 SSL/TLS</td><td>다음 아이디 · 비밀번호(2단계 인증 시 앱 비밀번호)</td><td>환경설정의 POP3/SMTP 사용 설정</td></tr>
+    <tr><th scope="row">Microsoft 365·Outlook</th><td>smtp.office365.com</td><td>587 STARTTLS</td><td>계정 · 앱 비밀번호</td><td>관리자 SMTP AUTH 허용 여부 확인</td></tr>
+    <tr><th scope="row">회사 자체 메일 서버</th><td>메일 관리자에게 확인</td><td>25 · 465 · 587 (사내 정책)</td><td>계정</td><td>사내 방화벽 아웃바운드 허용 확인</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">서버 주소·포트·보안 방식은 메일 서비스 정책에 따라 바뀔 수 있습니다. 위 값은 일반적인 기준이며, 설치 당일 해당 서비스의 최신 설정을 확인해 등록합니다. 보안을 위해 로그인 비밀번호 대신 앱 비밀번호를 권장합니다.</p>
+    <h3>스캔-투-메일이 실패할 때 먼저 볼 4가지</h3>
+    <p>① <strong>앱 비밀번호</strong>를 발급하지 않고 로그인 비밀번호를 넣은 경우 ② 메일 환경설정의 <strong>SMTP 사용</strong>이 꺼져 있는 경우 ③ <strong>포트·SSL/TLS</strong> 불일치(465 SSL ↔ 587 STARTTLS) 또는 25번 포트 차단 ④ 스캔 파일이 <strong>메일 용량 제한</strong>을 넘는 경우입니다. 이 네 가지를 확인하면 대부분 해결되고, 그래도 안 되면 기기 화면의 오류 코드를 적어 방문 A/S로 접수합니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/canon-c3222.png" alt="캐논 iR C3222 A3 컬러 레이저 복합기 실물 사진" width="500" height="453" loading="lazy"></div>
+      <figcaption>캐논 iR C3222 (월 80,000원 · 기본매수 흑백 1,000·컬러 100 · VAT 별도). 자동 양면·ADF 스캔을 갖춰 문서 뭉치를 양면으로 스캔해 스캔-투-메일·스캔-투-폴더로 보내는 10~20인 사무실의 기준 기종입니다.</figcaption>
+    </figure>
+</section>
+
+<section id="scan-to-smb">
+<h2>스캔-투-폴더(SMB) 세팅 — Windows 11 공유폴더 권한·방화벽, SMB v2/v3, 전용 계정·고정 IP</h2>
+<p>스캔-투-폴더(SMB)는 복합기가 같은 네트워크의 PC(또는 NAS) 공유 폴더에 파일을 직접 저장하는 방식입니다. 복합기와 PC 사이에 파일을 주고받는 표준 프로토콜이 <strong>SMB(Server Message Block)</strong>이고, Windows 11은 보안상 <strong>SMB1(구형)을 기본으로 꺼 두고 SMB v2/v3만 사용</strong>합니다.</p>
+    <h3>SMB v2/v3 기준 — 구형 기종은 확인 필요</h3>
+    <p>최근 복합기는 SMB v2/v3를 지원하지만, 구형 기종은 SMB1만 지원해 Windows 11 공유 폴더에 연결되지 않을 수 있습니다. 스캔-투-폴더를 쓸 계획이면 상담에서 <strong>지원 SMB 버전</strong>을 확인하세요. 보안상 Windows 11에서 SMB1을 다시 켜는 것은 권하지 않습니다.</p>
+    <h3>Windows 11 공유폴더 세팅 6단계</h3>
+    <p>① <strong>스캔 받을 PC를 고정 IP</strong>로 만듭니다(공유기 관리 화면에서 MAC 주소 IP 예약). ② 개인 계정 대신 <strong>전용 로컬 계정</strong>(예: scanuser)을 만들고 비밀번호를 정합니다. ③ 스캔 받을 폴더(예: C:\Scan)를 만들고 <strong>속성 &gt; 공유 &gt; 고급 공유</strong>에서 공유한 뒤 <strong>권한에서 전용 계정에 '변경(쓰기)' 권한</strong>을 줍니다. ④ <strong>네트워크 및 공유 센터 &gt; 고급 공유 설정</strong>에서 '네트워크 검색'과 '파일 및 프린터 공유'를 켜고, 네트워크 프로필을 '개인용/전용'으로 둡니다. ⑤ <strong>Windows Defender 방화벽</strong>에서 '파일 및 프린터 공유'를 허용합니다. ⑥ PC <strong>전원 옵션을 '절전 안 함'</strong>으로 바꿉니다 — PC가 꺼지거나 절전에 들어가면 스캔이 실패합니다.</p>
+    <h3>복합기 등록 값 — 이름 대신 IP로</h3>
+    <p>복합기 주소록의 스캔-투-폴더 항목에 프로토콜 <strong>SMB</strong>, 호스트 이름은 PC <strong>IP 주소</strong>, 폴더 경로는 공유한 폴더(예: Scan), 사용자 이름과 비밀번호는 전용 계정을 넣습니다. PC 이름은 대소문자·변경에 따라 어긋나기 쉬워 IP로 등록하는 것이 안전합니다.</p>
+    <h3>Mac에서 SMB 공유폴더 만들기</h3>
+    <p>Mac은 <strong>시스템 설정 &gt; 일반 &gt; 공유 &gt; 파일 공유</strong>를 켜고 공유 폴더를 추가한 뒤, 사용자(전용 계정)에 <strong>'읽기 및 쓰기' 권한</strong>을 줍니다. Mac도 고정 IP로 두고, 복합기에는 Mac의 IP와 공유 이름(예: Scan)을 등록합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 6. Windows 11 스캔-투-폴더(SMB) 세팅 단계별 확인</caption>
+    <thead><tr><th scope="col">단계</th><th scope="col">작업</th><th scope="col">확인 포인트</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">① PC 고정 IP</th><td>공유기에서 PC MAC 주소의 IP 예약</td><td>복합기와 같은 대역(같은 공유기)인지</td></tr>
+    <tr><th scope="row">② 전용 계정</th><td>scanuser 등 로컬 계정 생성·비밀번호 설정</td><td>개인 계정 대신 전용 계정 · 대소문자 기억</td></tr>
+    <tr><th scope="row">③ 폴더 만들기</th><td>C:\Scan 등 스캔 받을 폴더 생성</td><td>폴더 경로는 영문·공백 없이</td></tr>
+    <tr><th scope="row">④ 공유·권한</th><td>속성 &gt; 공유 &gt; 고급 공유 · 권한에서 '변경'</td><td>읽기만 주면 저장 실패</td></tr>
+    <tr><th scope="row">⑤ 네트워크·방화벽</th><td>네트워크 검색·파일 및 프린터 공유 켜기 · 방화벽 허용</td><td>프로필 '개인용/전용' · TCP 445</td></tr>
+    <tr><th scope="row">⑥ 절전 해제</th><td>전원 옵션 '절전 안 함'</td><td>PC가 꺼지면 스캔 실패</td></tr>
+    <tr><th scope="row">⑦ 복합기 등록</th><td>프로토콜 SMB · PC IP · 폴더명 · 전용 계정</td><td>테스트 스캔으로 저장 확인</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 6은 설치 당일 엔지니어가 스캔 받는 PC 한 대를 기준으로 진행하는 순서입니다. 스캔 받는 PC가 여러 대이거나 NAS를 쓴다면 같은 기준을 PC마다·공유마다 반복해 등록합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 7. SMB 스캔 세팅에서 자주 막히는 증상·원인·해결</caption>
+    <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">해결</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">복합기에서 공유 폴더 목록이 안 열림</th><td>SMB1 차단 또는 경로 오류</td><td>SMB v2/v3 지원 기종 확인 · PC IP·폴더명 재입력</td></tr>
+    <tr><th scope="row">로그인 실패·인증 오류</th><td>계정·비밀번호 오타, 전용 계정이 아님</td><td>전용 계정·대소문자 확인 · 계정 잠김 해제</td></tr>
+    <tr><th scope="row">'폴더에 쓸 수 없음'</th><td>공유 권한이 '읽기'로만 설정</td><td>고급 공유 권한에서 '변경' 권한으로 수정</td></tr>
+    <tr><th scope="row">같은 공유기인데 연결 안 됨</th><td>네트워크 프로필 '공용', 방화벽 차단</td><td>'개인용/전용'으로 변경 · 파일 및 프린터 공유(445) 허용</td></tr>
+    <tr><th scope="row">어제는 되던 것이 오늘 안 됨</th><td>PC IP 변경·절전·비밀번호 변경</td><td>IP 예약 확인 · 절전 해제 · 복합기에 새 비밀번호 등록</td></tr>
+    <tr><th scope="row">파일은 저장되는데 이름이 깨짐</th><td>파일명 규칙·특수문자</td><td>영문·숫자·'-' 중심 파일명 규칙 사용</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 7에서 해결되지 않으면 방문 A/S로 접수해 주세요. 접수 기준과 오류별 해결은 본문 표 9에 정리했습니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/sindoh-d321.png" alt="신도리코 D321 A3 컬러 레이저 복합기 실물 사진" width="500" height="451" loading="lazy"></div>
+      <figcaption>신도리코 D321 (월 50,000원 · 기본매수 흑백 1,000·컬러 100 · VAT 별도). A3 컬러 인쇄·복사·스캔을 지원하는 스탠드형 신품 기종으로, 스캔-투-폴더와 스캔-투-메일을 함께 쓰는 사무실에서 시작 기종으로 맞습니다.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/canon-c3226.png" alt="캐논 iR C3226 A3 컬러 레이저 복합기 실물 사진" width="500" height="452" loading="lazy"></div>
+      <figcaption>캐논 iR C3226 (월 90,000원 · 기본매수 흑백 1,000·컬러 100 · VAT 별도). A3 컬러 인쇄와 자동 양면·ADF를 갖춘 스탠드형 복합기로, 팩스·스캔 사용량이 많은 20~30인 사무실의 주 복합기입니다.</figcaption>
+    </figure>
+</section>
+
+<section id="mac">
+<h2>Mac(macOS) 연동 — AirPrint 자동 연결 vs 제조사 macOS 드라이버, 스캔 앱·SMB 공유폴더</h2>
+<p>Mac을 쓰는 사무실은 Windows와 설정 방법이 다릅니다. Mac은 <strong>AirPrint</strong>로 자동 연결하면 드라이버 없이 바로 인쇄되고, 세부 설정과 스캔이 필요하면 <strong>제조사 macOS 드라이버·스캔 앱</strong>을 설치합니다. 스캔-투-폴더는 Mac에서도 SMB 공유폴더로 설정합니다.</p>
+    <h3>AirPrint — 같은 네트워크면 자동으로 잡힙니다</h3>
+    <p>시스템 설정 &gt; 프린터 및 스캐너 &gt; 프린터 추가에서 복합기를 고르면 AirPrint로 연결됩니다. 드라이버 설치가 필요 없고, macOS·iOS 기기에서 같은 방식으로 인쇄할 수 있습니다. 다만 <strong>급지 선택·양면·트레이 등 세부 옵션 일부가 제한</strong>될 수 있고, AirPrint로 잡힌 프린터에서는 <strong>스캔 기능이 함께 나오지 않는 경우</strong>가 있습니다.</p>
+    <h3>제조사 macOS 드라이버 — 세부 설정과 스캔에 필요</h3>
+    <p>복합기 제조사가 제공하는 macOS 드라이버를 설치하면 양면·급지·해상도 등 세부 설정을 쓸 수 있고, <strong>스캔 앱(TWAIN)·팩스 드라이버</strong>도 함께 설치됩니다. 드라이버는 macOS 버전에 맞는 파일을 받아야 하며, OS를 업그레이드한 뒤 구버전 드라이버가 동작하지 않는 경우가 있어 설치 당일 macOS 버전을 확인합니다. 프린터는 'IP' 탭에서 복합기 IP로 직접 추가하면 AirPrint가 아닌 드라이버로 붙습니다.</p>
+    <h3>Mac에서 스캔하기 — 스캔 앱·이미지 캡처·SMB</h3>
+    <p>Mac에서 직접 스캔할 때는 <strong>이미지 캡처</strong> 또는 제조사 스캔 앱을 사용합니다(같은 네트워크에 있고 Bonjour로 기기가 보여야 합니다). 여러 장을 양면으로 스캔해 폴더에 쌓는 용도라면 Mac에 SMB 공유 폴더를 만들어 두고 복합기에서 <strong>스캔-투-폴더</strong>로 저장하는 편이 빠릅니다.</p>
+    <h3>Mac에서 자주 겪는 문제</h3>
+    <p>인쇄는 되는데 <strong>스캔 메뉴가 없음</strong> → AirPrint로 잡힌 프린터라면 제조사 드라이버를 설치하고 IP로 다시 추가합니다. <strong>OS 업그레이드 뒤 인쇄가 안 됨</strong> → macOS 버전에 맞는 드라이버를 재설치합니다. <strong>스캔 앱이 기기를 못 찾음</strong> → 같은 공유기인지, 방화벽·Bonjour가 허용되는지 확인합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 8. Mac(macOS) 연동 방식 비교</caption>
+    <thead><tr><th scope="col">연동 방법</th><th scope="col">설정</th><th scope="col">되는 일</th><th scope="col">제한·주의</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">AirPrint (자동)</th><td>시스템 설정 &gt; 프린터 및 스캐너 &gt; 프린터 추가에서 선택</td><td>드라이버 없이 인쇄, iOS·iPad에서도 인쇄</td><td>세부 옵션 일부 제한 · 스캔 메뉴가 안 나올 수 있음</td></tr>
+    <tr><th scope="row">제조사 macOS 드라이버</th><td>제조사 드라이버 설치 후 IP 탭에서 복합기 IP로 추가</td><td>양면·급지·해상도 등 세부 설정, 팩스(PC-FAX)</td><td>macOS 버전에 맞는 드라이버 필요 · OS 업그레이드 후 재설치</td></tr>
+    <tr><th scope="row">스캔 앱(TWAIN)·이미지 캡처</th><td>드라이버 설치 후 같은 네트워크에서 기기 선택</td><td>PC로 끌어와 스캔, 미리보기·영역·OCR</td><td>PC 앞에서 조작 · Bonjour·방화벽 허용 필요</td></tr>
+    <tr><th scope="row">스캔-투-폴더(SMB)</th><td>Mac 파일 공유 켜기 · 공유 폴더 '읽기 및 쓰기' 권한 · 고정 IP</td><td>복합기 화면에서 Mac 공유 폴더로 바로 저장</td><td>Mac이 켜져 있어야 함 · 전용 계정·권한 확인</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 8의 내용은 Mac(macOS) 기준의 일반적인 연동 방식입니다. macOS 버전과 기종에 따라 드라이버 이름·메뉴 위치가 다르므로 설치 당일 함께 확인합니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/canon-ir-series.png" alt="캐논 iR 시리즈 A3 컬러 레이저 복합기 실물 사진" width="380" height="657" loading="lazy"></div>
+      <figcaption>캐논 iR 시리즈 A3 컬러 레이저 복합기. A3 컬러 인쇄와 자동 양면·ADF 양면 스캔을 함께 쓰려는 10~30인 사무실의 기준 라인업으로, Mac에서는 제조사 드라이버를 설치해 스캔 앱·세부 설정을 씁니다.</figcaption>
+    </figure>
+</section>
+
+<section id="errors">
+<h2>자주 발생하는 팩스·스캔·메일 오류 원인과 해결 — 팩스 끊김·송신 실패, SMB 스캔 실패, SMTP 차단, Mac 드라이버 누락</h2>
+<p>설치 당일에는 테스트로 다 잡히지만, 운영 중에 비밀번호를 바꾸거나 공유기를 교체하거나 PC를 바꾸면 같은 오류가 다시 생깁니다. 증상별로 '원인 → 확인 → 해결' 순서로 정리했으니 먼저 아래 표를 보고, 해결되지 않으면 방문 A/S로 접수하세요.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 9. 팩스·스캔-투-메일·SMB·Mac 오류 원인과 해결</caption>
+    <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">점검 · 해결</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">팩스 송신이 안 되고 '통화 중·응답 없음'</th><td>수신 측 팩스 통화 중·용지 없음·번호 오류</td><td>수신 번호 확인 후 재다이얼 · 송신 결과 보고서 확인 · 재다이얼 횟수 설정</td></tr>
+    <tr><th scope="row">팩스가 중간에 끊기거나 지지직거림</th><td>인터넷 전화(VoIP) 패킷 손실 · 연장선 과다</td><td>통신사에 팩스(T.38) 지원 확인 · 전화선을 복합기에 직접 연결 · 연장선·분배기 줄이기</td></tr>
+    <tr><th scope="row">수신 팩스가 오지 않음</th><td>회선이 잘못 연결됨(전화기 단자) · 수동 수신 모드</td><td>회선을 LINE 포트에 연결 · 수신 모드 '자동' 확인 · 수신 벨 횟수 조정</td></tr>
+    <tr><th scope="row">인터넷 전화에서만 팩스가 실패</th><td>요금제가 팩스 미지원</td><td>통신사에 팩스 지원 요금제·단말 설정 확인 → 미지원이면 PSTN 회선으로 전환</td></tr>
+    <tr><th scope="row">PC 팩스가 대기 상태에서 멈춤</th><td>PC-FAX 드라이버·발신 번호·회선 상태</td><td>드라이버 재설치 · 발신 번호 등록 확인 · 복합기 팩스 화면 상태 확인</td></tr>
+    <tr><th scope="row">스캔-투-메일 발송 실패(인증 오류)</th><td>앱 비밀번호 미발급 · 로그인 비밀번호 사용</td><td>메일 서비스에서 앱 비밀번호 발급 후 복합기에 다시 등록</td></tr>
+    <tr><th scope="row">메일이 보내지지 않음(연결 실패·시간 초과)</th><td>'POP3/SMTP 사용' 꺼짐 · 포트 25 차단 · SSL/TLS 미설정</td><td>POP3/SMTP '사용함' · 포트 465(SSL) 또는 587(STARTTLS)로 변경</td></tr>
+    <tr><th scope="row">네이버·구글에서만 차단·로그인 거부</th><td>해외 로그인 차단, 보안 정책, 2단계 인증</td><td>서비스 보안 설정에서 예외·앱 비밀번호 확인 · 필요 시 전용 계정 사용</td></tr>
+    <tr><th scope="row">보낸 메일이 상대 스팸함에 들어감</th><td>발신 주소가 인증 계정과 다름</td><td>발신 주소를 SMTP 계정과 같은 주소로 설정 · 발신자 이름 명확히</td></tr>
+    <tr><th scope="row">스캔 파일이 너무 커서 실패</th><td>300dpi 컬러 다쪽 스캔</td><td>200dpi·흑백·압축 PDF로 조정 · 분할 스캔</td></tr>
+    <tr><th scope="row">공유 폴더가 복합기 목록에 안 보임</th><td>SMB1 차단 · 폴더 경로 오류</td><td>기종 SMB v2/v3 지원 확인 · PC IP·폴더명 재등록</td></tr>
+    <tr><th scope="row">SMB 로그인 실패</th><td>계정·비밀번호 오타 · 계정 변경</td><td>전용 계정·대소문자 확인 · 비밀번호 변경 시 복합기에 재등록</td></tr>
+    <tr><th scope="row">SMB 쓰기 권한 없음</th><td>공유 권한 '읽기'</td><td>고급 공유 권한 '변경'으로 수정</td></tr>
+    <tr><th scope="row">SMB 연결이 간헐적으로 끊김</th><td>네트워크 프로필 '공용' · 방화벽 · PC 절전</td><td>'개인용/전용' · 파일 및 프린터 공유(445) 허용 · 절전 해제</td></tr>
+    <tr><th scope="row">Mac에서 인쇄는 되는데 스캔이 안 됨</th><td>AirPrint로만 연결됨</td><td>제조사 macOS 드라이버 설치 후 IP로 프린터 추가 · 스캔 앱 실행</td></tr>
+    <tr><th scope="row">macOS 업그레이드 후 드라이버 누락</th><td>구버전 드라이버 비호환</td><td>macOS 버전에 맞는 드라이버 재설치 · 프린터 삭제 후 IP로 다시 추가</td></tr>
+    <tr><th scope="row">Mac에서 스캔 앱이 기기를 못 찾음</th><td>다른 네트워크 · Bonjour·방화벽 차단</td><td>같은 공유기 연결 확인 · 방화벽에서 스캔 앱 허용 · IP로 수동 추가</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 9에서 해결되지 않으면 기종·증상·오류 코드·회선 방식(PSTN/VoIP)·PC 운영체제를 적어 010-2966-9719로 접수해 주세요.</p>
+    <div class="callout"><strong>방문 A/S 접수 기준</strong><p>평일 09:00~18:00 운영 · 낮 12시(정오) 이전 접수 건은 당일 방문, 낮 12시 이후 접수 건은 익일 방문 · 수리 지연 시 대체기 교체 · 업력 14년 차·전담 엔지니어 5명 보유 · 출장비 0원. 접수 시 알려 주실 것: ① 기종 ② 증상·오류 코드 ③ 팩스 회선 방식(PSTN/VoIP) ④ PC 운영체제(Windows/macOS) ⑤ 최근 바뀐 것(비밀번호·공유기·PC 교체).</p></div>
+</section>
+
+<section id="compare">
+<h2>마이프린터 주력 기종·요금 통합 비교표 — 서울·경기 당일·익일 설치, 전국 신속 설치</h2>
+<p>아래 통합 비교표는 서울·경기에 설치하든 그 밖의 전국 지역에 설치하든, 같은 주력 기종 요금표·같은 기본매수·같은 초과 요금·같은 설치비 0원·방문 A/S·세금계산서 기준이 적용되는 것을 한 표에 묶은 것입니다. <strong>서울·경기 권역은 당일·익일 설치, 그 밖의 지역은 전국 신속 설치</strong>로 진행합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 10. 마이프린터 복합기 팩스·스캔 세팅 통합 비교표 (3년 약정 · 엡손 L6191 5년 약정 · VAT 별도)</caption>
+    <thead><tr><th scope="col">구분</th><th scope="col">서울·경기</th><th scope="col">전국</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">설치 일정</th><td>당일·익일 설치</td><td>전국 신속 설치</td></tr>
+    <tr><th scope="row">주력 기종 월 렌탈료 (기본매수)</th><td colspan="2">캐논 흑백 레이저 소형 프린터 20,000원(흑백 100매) · 엡손 L6191 25,000원~(월 100매·5년 약정) · HP 오피스젯 8710 30,000원(500매) · 캐논 GX7192 35,000원(500매) · 교세라 5526 40,000원(흑백 100·컬러 100) · 신도리코 D321 50,000원(흑백 1,000·컬러 100) · 리코 C2000 70,000원(흑백 1,000·컬러 100) · 캐논 iR C3222 80,000원(흑백 1,000·컬러 100) · 캐논 iR C3226 90,000원(흑백 1,000·컬러 100) · 신도리코 D450 100,000원(흑백 1,000·컬러 100) · 캐논 iR C3822 100,000원(흑백 1,000·컬러 100)</td></tr>
+    <tr><th scope="row">기본매수 초과 요금</th><td colspan="2">기본매수 초과 시 흑백 장당 10원 · 컬러 장당 100원 (HP 오피스젯 8710·캐논 GX7192 초과 요금은 상담 확인)</td></tr>
+    <tr><th scope="row">팩스 옵션</th><td colspan="2">월 10,000원 추가 (VAT 별도 · VAT 포함 11,000원) · 기종별 지원 방식 상담 확인 · 통신사 회선 이용료 별도</td></tr>
+    <tr><th scope="row">스캔·네트워크 세팅</th><td colspan="2">설치 당일 고정 IP(IP 예약) · Windows·macOS 드라이버 · 스캔-투-메일(SMTP·앱 비밀번호) · 스캔-투-폴더(SMB v2/v3·공유 권한) · 테스트 스캔까지 진행</td></tr>
+    <tr><th scope="row">초기 설치비·출장비·회수비</th><td colspan="2">0원</td></tr>
+    <tr><th scope="row">보증금</th><td colspan="2">0원 (무보증)</td></tr>
+    <tr><th scope="row">토너·소모품</th><td colspan="2">정품 토너·잉크·드럼 무상 지원(용지 제외) · 기본 택배 발송, 긴급 시 직접 방문 전달</td></tr>
+    <tr><th scope="row">방문 A/S</th><td colspan="2">전국 지점 방문 수리 · 평일 09:00~18:00 · 낮 12시 이전 접수 당일 방문, 낮 12시 이후 접수 익일 방문 · 수리 지연 시 대체기 교체 · 업력 14년 차·전담 엔지니어 5명 보유</td></tr>
+    <tr><th scope="row">세금계산서</th><td colspan="2">정식 세금계산서(전자세금계산서) 발행 가능 · 모든 월 렌탈료 부가세(VAT) 별도 · 사업 경비 처리 · 다지점 통합 발행 또는 사업장별 발행 선택</td></tr>
+    <tr><th scope="row">약정·옵션</th><td colspan="2">기본 3년 약정 · 2년 약정 월 2만 원 추가 · 엡손 L6191은 5년 약정 기본 · 팩스 옵션 월 1만 원 · 복합기 단기 렌탈 최소 6개월부터 가능</td></tr>
+    <tr><th scope="row">PC·노트북 동시 렌탈</th><td colspan="2">사무용 데스크탑 PC 2종·노트북 2종 동시 렌탈 가능(최소 2년 약정, 3년 약정 시 월 5,000원 할인, PC 모니터 추가 월 10,000원, VAT 별도)</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 10의 모든 월 렌탈료는 3년 약정 시작가(엡손 L6191은 5년 약정 기준), 부가세(VAT) 별도입니다. 기본 약정은 3년이고 2년 약정은 월 2만 원이 추가되며, 팩스 옵션은 월 1만 원입니다. 초과 출력은 흑백 장당 10원, 컬러 장당 100원이 기준입니다.</p>
+    <p>같은 요금표를 기종별로 펼치면 아래 표 11과 같습니다. 팩스·스캔을 쓰는 사무실도 기종별 월 렌탈료와 기본매수는 같고, 팩스 옵션 월 10,000원(VAT 별도)만 더해집니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 11. 주력 복합기 11종 월 렌탈료·기본매수와 팩스·스캔 활용 (3년 약정 · 엡손 L6191 5년 약정 · VAT 별도)</caption>
+    <thead><tr><th scope="col">기종</th><th scope="col">방식 · 크기</th><th scope="col">월 렌탈료 (VAT 별도)</th><th scope="col">기본매수</th><th scope="col">팩스·스캔 활용</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">캐논 흑백 레이저 소형 프린터</th><td>A4 흑백 레이저 (소량 입문)</td><td class="num">20,000원</td><td class="num">흑백 100매</td><td>흑백 문서만 소량 뽑는 1~5인 사무실 (흑백 전용 · 팩스 옵션 지원 여부 상담 확인)</td></tr>
+    <tr><th scope="row">엡손 L6191 A4 컬러 무한잉크 복합기</th><td>A4 컬러 무한잉크 (소량 입문 · 5년 약정)</td><td class="num">25,000원~</td><td class="num">월 100매</td><td>자동 양면·30매 ADF·팩스, 스캔-투-메일·스캔-투-폴더를 쓰는 1~5인 사무실</td></tr>
+    <tr><th scope="row">HP 오피스젯 8710</th><td>A4 컬러 무한잉크</td><td class="num">30,000원</td><td class="num">500매</td><td>인쇄·복사·스캔·팩스가 되는 A4 무한잉크, 팩스 옵션 포함 40,000원</td></tr>
+    <tr><th scope="row">캐논 GX7192</th><td>A4 컬러 무한잉크</td><td class="num">35,000원</td><td class="num">500매</td><td>잉크탱크 A4 컬러·팩스, 팩스 옵션 포함 45,000원</td></tr>
+    <tr><th scope="row">교세라 5526</th><td>A4 컬러 레이저</td><td class="num">40,000원</td><td class="num">흑백 100 · 컬러 100</td><td>A4 컬러 레이저·스캔·팩스, 팩스 옵션 포함 50,000원</td></tr>
+    <tr><th scope="row">신도리코 D321</th><td>A3 컬러 레이저 신품</td><td class="num">50,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>A3 컬러·스캔, 스캔-투-폴더·스캔-투-메일 시작 기종, 팩스 옵션 포함 60,000원</td></tr>
+    <tr><th scope="row">리코 C2000</th><td>A3 컬러 레이저 신품</td><td class="num">70,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>A3 컬러·스캔, 컬러 자료와 스캔이 많은 사무실</td></tr>
+    <tr><th scope="row">캐논 iR C3222</th><td>A3 컬러 레이저</td><td class="num">80,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>자동 양면·ADF, 문서 뭉치 양면 스캔·스캔-투-메일, 팩스 옵션 포함 90,000원</td></tr>
+    <tr><th scope="row">캐논 iR C3226</th><td>A3 컬러 레이저</td><td class="num">90,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>자동 양면·ADF, 팩스·스캔 사용량이 많은 20~30인 사무실, 팩스 옵션 포함 100,000원</td></tr>
+    <tr><th scope="row">신도리코 D450</th><td>A3 컬러 레이저 신품</td><td class="num">100,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>30인 이상 사무실의 고속 A3 컬러·ADF 양면 스캔, 팩스 옵션 포함 110,000원</td></tr>
+    <tr><th scope="row">캐논 iR C3822</th><td>A3 컬러 레이저</td><td class="num">100,000원</td><td class="num">흑백 1,000 · 컬러 100</td><td>30인 이상 사무실, A3 컬러 품질과 ADF 스캔, 팩스 옵션 포함 110,000원</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 11의 모든 금액은 3년 약정 시작가, 부가세(VAT) 별도입니다(엡손 L6191 A4 컬러 무한잉크 복합기는 5년 약정 기준 · 월 25,000원~ · 기본매수 월 100매). 기본 약정은 3년이고 2년 약정은 월 2만 원, 팩스 옵션은 월 1만 원이 추가됩니다. 기본매수를 넘는 출력은 흑백 장당 10원, 컬러 장당 100원이 기준이고 HP 오피스젯 8710·캐논 GX7192의 초과 요금은 상담에서 확인합니다. A3 vs A4·소모품 기준은 <a href="/articles/a3-vs-a4-copier-consumables-as-guide.html">복합기 렌탈 A3 vs A4 선택 기준과 토너·소모품 무상 지원 범위</a>, 설치 전 준비·당일 세팅은 <a href="/articles/copier-installation-prep-network-setup-guide.html">복합기 설치 전 사무실 준비사항과 설치 당일 네트워크·스캔·팩스 세팅 가이드</a>에서 확인할 수 있습니다.</p>
+    <p>지역별 상세 안내는 <a href="https://gangseo.hprinter.co.kr/" target="_blank" rel="noopener">강서복합기렌탈</a>, <a href="https://magok.hprinter.co.kr/" target="_blank" rel="noopener">마곡복합기렌탈</a>, <a href="https://guro.hprinter.co.kr/" target="_blank" rel="noopener">구로복합기렌탈</a>, <a href="https://gasan.hprinter.co.kr/" target="_blank" rel="noopener">가산복합기렌탈</a>, <a href="https://yangcheon.hprinter.co.kr/" target="_blank" rel="noopener">양천복합기렌탈</a>, <a href="https://yeongdeungpo.hprinter.co.kr/" target="_blank" rel="noopener">영등포복합기렌탈</a>, <a href="https://yeouido.hprinter.co.kr/" target="_blank" rel="noopener">여의도복합기렌탈</a>, <a href="https://mapo.hprinter.co.kr/" target="_blank" rel="noopener">마포복합기렌탈</a>, <a href="https://yongsan.hprinter.co.kr/" target="_blank" rel="noopener">용산복합기렌탈</a>, <a href="https://gwangjin.hprinter.co.kr/" target="_blank" rel="noopener">광진복합기렌탈</a>, <a href="https://dongdaemun.hprinter.co.kr/" target="_blank" rel="noopener">동대문복합기렌탈</a>, <a href="https://jongno.hprinter.co.kr/" target="_blank" rel="noopener">종로복합기렌탈</a>, <a href="https://junggu.hprinter.co.kr/" target="_blank" rel="noopener">중구복합기렌탈</a>, <a href="https://seongdong.hprinter.co.kr/" target="_blank" rel="noopener">성동복합기렌탈</a>, <a href="https://seongsu.hprinter.co.kr/" target="_blank" rel="noopener">성수복합기렌탈</a>, <a href="https://gangnam.hprinter.co.kr/" target="_blank" rel="noopener">강남복합기렌탈</a>, <a href="https://seocho.hprinter.co.kr/" target="_blank" rel="noopener">서초복합기렌탈</a>, <a href="https://songpa.hprinter.co.kr/" target="_blank" rel="noopener">송파복합기렌탈</a>, <a href="https://gangdong.hprinter.co.kr/" target="_blank" rel="noopener">강동복합기렌탈</a>, <a href="https://yeoksam.hprinter.co.kr/" target="_blank" rel="noopener">역삼복합기렌탈</a>, <a href="https://gwangmyeong.hprinter.co.kr/" target="_blank" rel="noopener">광명복합기렌탈</a>, <a href="https://bucheon.hprinter.co.kr/" target="_blank" rel="noopener">부천복합기렌탈</a>, <a href="https://siheung.hprinter.co.kr/" target="_blank" rel="noopener">시흥복합기렌탈</a>, <a href="https://ansan.hprinter.co.kr/" target="_blank" rel="noopener">안산복합기렌탈</a>, <a href="https://gunpo.hprinter.co.kr/" target="_blank" rel="noopener">군포복합기렌탈</a>, <a href="https://uiwang.hprinter.co.kr/" target="_blank" rel="noopener">의왕복합기렌탈</a>, <a href="https://anyang.hprinter.co.kr/" target="_blank" rel="noopener">안양복합기렌탈</a>, <a href="https://gwacheon.hprinter.co.kr/" target="_blank" rel="noopener">과천복합기렌탈</a>, <a href="https://hanam.hprinter.co.kr/" target="_blank" rel="noopener">하남복합기렌탈</a>, <a href="https://guri.hprinter.co.kr/" target="_blank" rel="noopener">구리복합기렌탈</a>, <a href="https://namyangju.hprinter.co.kr/" target="_blank" rel="noopener">남양주복합기렌탈</a>, <a href="https://uijeongbu.hprinter.co.kr/" target="_blank" rel="noopener">의정부복합기렌탈</a>, <a href="https://seongnam.hprinter.co.kr/" target="_blank" rel="noopener">성남복합기렌탈</a>, <a href="https://bundang.hprinter.co.kr/" target="_blank" rel="noopener">분당복합기렌탈</a>, <a href="https://pangyo.hprinter.co.kr/" target="_blank" rel="noopener">판교복합기렌탈</a>, <a href="https://suwon.hprinter.co.kr/" target="_blank" rel="noopener">수원복합기렌탈</a>, <a href="https://dongtan.hprinter.co.kr/" target="_blank" rel="noopener">동탄복합기렌탈</a>, <a href="https://hwaseong.hprinter.co.kr/" target="_blank" rel="noopener">화성복합기렌탈</a>, <a href="https://yongin.hprinter.co.kr/" target="_blank" rel="noopener">용인복합기렌탈</a>, <a href="https://osan.hprinter.co.kr/" target="_blank" rel="noopener">오산복합기렌탈</a>, <a href="https://pyeongtaek.hprinter.co.kr/" target="_blank" rel="noopener">평택복합기렌탈</a>, <a href="https://gimpo.hprinter.co.kr/" target="_blank" rel="noopener">김포복합기렌탈</a>, <a href="https://goyang.hprinter.co.kr/" target="_blank" rel="noopener">고양복합기렌탈</a>, <a href="https://ilsan.hprinter.co.kr/" target="_blank" rel="noopener">일산복합기렌탈</a>, <a href="https://paju.hprinter.co.kr/" target="_blank" rel="noopener">파주복합기렌탈</a> 지역 사이트와 <a href="https://www.hprinter.co.kr/" target="_blank" rel="noopener">마이프린터 본몰</a>, <a href="https://www.hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">렌탈상품 전체 기종</a>, <a href="https://www.hprinter.co.kr/product/list.html?cate_no=370" target="_blank" rel="noopener">사무용 PC·노트북</a>, <a href="https://pf.kakao.com/_JBNxaj/chat" target="_blank" rel="noopener">카카오톡 견적요청</a>에서 확인할 수 있습니다.</p>
+    <h3>팩스 옵션(월 10,000원)을 더하면 — 기종별 월 요금</h3>
+    <p>팩스 송수신이 필요해 팩스 옵션을 붙이면 월 렌탈료에 10,000원(VAT 별도)이 더해집니다. 아래 표 12는 팩스 옵션을 포함한 월 요금을 기종별로 정리한 것입니다(3년 약정 · 엡손 L6191은 5년 약정 · VAT 별도/포함 병기).</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 12. 팩스 옵션 포함 기종별 월 요금 (VAT 별도 · VAT 포함 병기)</caption>
+    <thead><tr><th scope="col">기종</th><th scope="col">월 렌탈료</th><th scope="col">팩스 옵션</th><th scope="col">합계 (VAT 별도)</th><th scope="col">VAT 포함 합계</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">엡손 L6191 (5년 약정)</th><td class="num">25,000원</td><td class="num">10,000원</td><td class="num">35,000원</td><td class="num">38,500원</td></tr>
+    <tr><th scope="row">HP 오피스젯 8710</th><td class="num">30,000원</td><td class="num">10,000원</td><td class="num">40,000원</td><td class="num">44,000원</td></tr>
+    <tr><th scope="row">교세라 5526</th><td class="num">40,000원</td><td class="num">10,000원</td><td class="num">50,000원</td><td class="num">55,000원</td></tr>
+    <tr><th scope="row">신도리코 D321</th><td class="num">50,000원</td><td class="num">10,000원</td><td class="num">60,000원</td><td class="num">66,000원</td></tr>
+    <tr><th scope="row">캐논 iR C3222</th><td class="num">80,000원</td><td class="num">10,000원</td><td class="num">90,000원</td><td class="num">99,000원</td></tr>
+    <tr><th scope="row">캐논 iR C3226</th><td class="num">90,000원</td><td class="num">10,000원</td><td class="num">100,000원</td><td class="num">110,000원</td></tr>
+    <tr><th scope="row">신도리코 D450</th><td class="num">100,000원</td><td class="num">10,000원</td><td class="num">110,000원</td><td class="num">121,000원</td></tr>
+    <tr><th scope="row">캐논 iR C3822</th><td class="num">100,000원</td><td class="num">10,000원</td><td class="num">110,000원</td><td class="num">121,000원</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 12는 월 렌탈료 + 팩스 옵션만 계산한 금액이며, VAT 포함 합계는 별도 금액에 부가세 10%를 더한 환산 금액입니다. 기본매수 초과 출력, 통신사 회선 이용료, 2년 약정 추가금(월 2만 원)은 별도입니다. 캐논 흑백 레이저 소형 프린터는 흑백 전용 소량 입문 기종으로, 팩스 옵션 적용 대상·지원 방식(내장·옵션 보드 등)은 기종별로 다르므로 상담에서 확인합니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/canon-c3222.png" alt="캐논 iR C3222 A3 컬러 레이저 복합기 실물 사진" width="500" height="453" loading="lazy"></div>
+      <figcaption>캐논 iR C3222 (월 80,000원 · 기본매수 흑백 1,000·컬러 100 · VAT 별도). 팩스 옵션(월 10,000원)을 더하면 월 90,000원(VAT 별도 · VAT 포함 99,000원)으로, 팩스·스캔-투-메일·스캔-투-폴더를 함께 쓰는 사무실의 기준 기종입니다.</figcaption>
+    </figure>
+    <h3>월 출력량별 예상 월 총비용 시뮬레이션 — 1,000매 / 3,000매 / 10,000매</h3>
+    <p>팩스·스캔을 함께 쓰는 일반 사무실 기준으로 <strong>컬러 비중 20%(흑백 80%·컬러 20%)</strong>를 가정해 <strong>월 1,000매(흑백 800·컬러 200) · 월 3,000매(흑백 2,400·컬러 600) · 월 10,000매(흑백 8,000·컬러 2,000)</strong>로 주력 6개 기종의 예상 월 총비용을 계산했습니다. 모든 금액은 3년 약정 시작가(엡손 L6191은 5년 약정 기준), 부가세(VAT) 별도, 용지 별도이며 <strong>팩스 옵션은 포함하지 않은</strong> 금액입니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 13. 월 출력량별 예상 월 총비용 시뮬레이션 (3년 약정 · 엡손 L6191 5년 약정 · VAT 별도 · 용지 별도 · 팩스 옵션 제외)</caption>
+    <thead><tr><th scope="col">월 출력 시나리오</th><th scope="col">캐논 흑백 레이저<br><small>20,000원 · 흑백 100매</small></th><th scope="col">엡손 L6191<br><small>25,000원~ · 월 100매 · 5년 약정</small></th><th scope="col">교세라 5526<br><small>40,000원 · 흑백 100·컬러 100</small></th><th scope="col">신도리코 D321<br><small>50,000원 · 흑백 1,000·컬러 100</small></th><th scope="col">캐논 iR C3222<br><small>80,000원 · 흑백 1,000·컬러 100</small></th><th scope="col">신도리코 D450<br><small>100,000원 · 흑백 1,000·컬러 100</small></th></tr></thead>
+    <tbody>
+    <tr><th scope="row">월 1,000매<br><small>흑백 800 · 컬러 200</small></th><td class="num">27,000원*</td><td class="num">52,000원</td><td class="num">57,000원</td><td class="num">60,000원</td><td class="num">90,000원</td><td class="num">110,000원</td></tr>
+    <tr><th scope="row">월 3,000매<br><small>흑백 2,400 · 컬러 600</small></th><td class="num">43,000원*</td><td class="num">108,000원</td><td class="num">113,000원</td><td class="num">114,000원</td><td class="num">144,000원</td><td class="num">164,000원</td></tr>
+    <tr><th scope="row">월 10,000매<br><small>흑백 8,000 · 컬러 2,000</small></th><td class="num">99,000원*</td><td class="num">304,000원</td><td class="num">309,000원</td><td class="num">310,000원</td><td class="num">340,000원</td><td class="num">360,000원</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 13의 금액은 3년 약정 시작가(엡손 L6191은 5년 약정 기준), 부가세(VAT) 별도, 용지값 별도이며 팩스 옵션은 포함하지 않았습니다. * 캐논 흑백 레이저 소형 프린터는 흑백 전용이므로 흑백 장수만 계산한 금액입니다(컬러 출력 불가). 엡손 L6191은 기본매수 월 100매를 흑백·컬러 합산으로 보고, 흑백 출력에서 먼저 차감한 뒤 남은 흑백 초과분에 장당 10원, 컬러 초과분에 장당 100원을 적용했습니다. 실제 청구 금액은 계약한 기본매수와 해당 월 실제 출력 장수에 따라 달라집니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 14. 같은 시나리오의 부가세(VAT 10%) 포함 월 총비용</caption>
+    <thead><tr><th scope="col">월 출력 시나리오</th><th scope="col">캐논 흑백 레이저</th><th scope="col">엡손 L6191</th><th scope="col">교세라 5526</th><th scope="col">신도리코 D321</th><th scope="col">캐논 iR C3222</th><th scope="col">신도리코 D450</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">월 1,000매<br><small>흑백 800 · 컬러 200</small></th><td class="num">29,700원*</td><td class="num">57,200원</td><td class="num">62,700원</td><td class="num">66,000원</td><td class="num">99,000원</td><td class="num">121,000원</td></tr>
+    <tr><th scope="row">월 3,000매<br><small>흑백 2,400 · 컬러 600</small></th><td class="num">47,300원*</td><td class="num">118,800원</td><td class="num">124,300원</td><td class="num">125,400원</td><td class="num">158,400원</td><td class="num">180,400원</td></tr>
+    <tr><th scope="row">월 10,000매<br><small>흑백 8,000 · 컬러 2,000</small></th><td class="num">108,900원*</td><td class="num">334,400원</td><td class="num">339,900원</td><td class="num">341,000원</td><td class="num">374,000원</td><td class="num">396,000원</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 14는 표 13의 금액에 부가세 10%를 더한 환산 금액입니다. * 캐논 흑백 레이저는 흑백 전용 기준(컬러 0매)입니다. 용지값·팩스 옵션은 별도입니다.</p>
+    <h3>월 1,000매 — 1~10인 사무실</h3>
+    <p>흑백 800매·컬러 200매라면 엡손 L6191이 52,000원(25,000원 + 흑백 초과 700매×10원=7,000원 + 컬러 200매×100원=20,000원)으로 가장 낮고, 교세라 5526이 57,000원(40,000원 + 흑백 초과 700매×10원=7,000원 + 컬러 초과 100매×100원=10,000원), 신도리코 D321이 60,000원(50,000원 + 컬러 초과 100매×100원=10,000원, 흑백은 기본 1,000매 이내)입니다. <strong>A4 컬러만 쓰면 엡손 L6191·교세라 5526, A3 컬러가 필요하면 신도리코 D321</strong>을 고릅니다. 흑백 문서만 뽑는다면 캐논 흑백 레이저 소형 프린터가 27,000원(20,000원 + 흑백 초과 700매×10원=7,000원, 흑백 전용)입니다. 여기에 팩스 옵션 10,000원을 더하면 엡손 L6191 62,000원·교세라 5526 67,000원·신도리코 D321 70,000원입니다. 월 출력이 500매 이내라면 A4 컬러 무한잉크 HP 오피스젯 8710(월 30,000원)·캐논 GX7192(월 35,000원, 기본매수 500매)가 더 낮고, 팩스 옵션을 더해도 40,000원·45,000원이며 500매를 넘는 달의 초과 요금은 상담에서 확인하세요.</p>
+    <h3>월 3,000매 — 10~30인 사무실</h3>
+    <p>흑백 2,400매·컬러 600매에서는 엡손 L6191 108,000원, 교세라 5526 113,000원, 신도리코 D321 114,000원 순으로 5,000~6,000원 안팎 차이입니다. 5526은 A4 기종, D321은 A3 컬러 레이저 신품이므로 <strong>A3 컬러를 뽑는다면 D321</strong>이 맞고, A4 컬러만으로 충분하면 5526과 L6191을 비교합니다. 캐논 iR C3222 144,000원, 신도리코 D450 164,000원 순입니다. 팩스 옵션을 더하면 엡손 L6191 118,000원·교세라 5526 123,000원·신도리코 D321 124,000원·캐논 iR C3222 154,000원·신도리코 D450 174,000원입니다. 이 출력량에서는 컬러 초과분 50,000~60,000원과 흑백 초과분 14,000~23,000원이 붙으므로, 내부 검토용 문서는 흑백 양면으로, 컬러는 필요한 페이지만 출력하면 비용을 줄일 수 있습니다.</p>
+    <h3>월 10,000매 — 20~50인 사무실</h3>
+    <p>흑백 8,000매·컬러 2,000매에서는 엡손 L6191 304,000원, 교세라 5526 309,000원, 신도리코 D321 310,000원 순으로 다시 5,000원 안팎 차이입니다. 팩스 옵션을 더하면 314,000원·319,000원·320,000원·캐논 iR C3222 350,000원·신도리코 D450 370,000원입니다. 이 출력량에서는 컬러 초과분 190,000~200,000원, 흑백 초과분 70,000~79,000원으로 <strong>초과 요금이 총비용의 대부분</strong>을 차지하므로, <strong>드라이버 기본 설정을 흑백·양면으로 두고 꼭 필요할 때만 컬러로 출력하는 것</strong>이 총비용을 가장 크게 낮춥니다. A3 컬러를 대량으로 뽑고 대기 시간을 줄이려면 캐논 iR C3222 340,000원, 신도리코 D450 360,000원을 함께 비교하세요. 초과 매수 계산은 <a href="/articles/monthly-overage-fee-calculation-guide.html">복합기 렌탈 초과 매수 계산법과 추가 요금 줄이는 법</a>에서 더 자세히 확인할 수 있습니다.</p>
+    <div class="callout"><strong>표 금액은 이렇게 계산했습니다</strong><p>월 총비용 = 월 렌탈료 + (흑백 출력 − 흑백 기본매수) × 10원 + (컬러 출력 − 컬러 기본매수) × 100원(괄호 안이 0보다 작으면 0원). 예: 신도리코 D321 월 3,000매 = 50,000원 + (2,400−1,000)×10원 + (600−100)×100원 = 114,000원. 엡손 L6191은 기본매수 100매를 흑백에서 먼저 차감합니다(예: 월 1,000매 = 25,000원 + (800−100)×10원 + 200×100원 = 52,000원). 팩스 옵션을 붙이면 위 금액에 월 10,000원(VAT 별도)을 더합니다. 모든 금액은 3년 약정 시작가(엡손 L6191은 5년 약정 기준), 부가세(VAT) 별도입니다.</p></div>
+</section>
+
+<section id="bundle">
+<h2>복합기와 함께 — 사무용 PC·노트북 4종 동시 렌탈과 팩스·스캔 사무실 원스톱 구성 예시</h2>
+<p>팩스·스캔을 새로 세팅하거나 사무실을 옮기면서 PC·노트북도 함께 바꿔야 한다면, 복합기와 <strong>같은 계약·같은 날 설치</strong>로 사무용 PC·노트북 4종을 함께 렌탈할 수 있습니다. PC·노트북을 무선랜(Wi-Fi)과 유선 LAN으로 복합기와 같은 공유기에 연결해 두면 설치 당일 드라이버·스캔 앱·스캔-투-폴더까지 한 번에 세팅합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 15. 사무용 PC·노트북 4종 월 렌탈료 (부가세 VAT 별도)</caption>
+    <thead><tr><th scope="col">구분</th><th scope="col">주요 사양</th><th scope="col">2년 약정</th><th scope="col">3년 약정 (월 5,000원 할인)</th><th scope="col">옵션</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">PC 가성비</th><td>사무용 데스크탑 · i5 / 8~16GB / SSD 256GB</td><td class="num">34,000원</td><td class="num">29,000원</td><td>모니터 추가 월 10,000원</td></tr>
+    <tr><th scope="row">PC 고급</th><td>고성능 데스크탑 · 울트라5·i7 / 16~32GB / SSD 512GB</td><td class="num">54,000원</td><td class="num">49,000원</td><td>모니터 추가 월 10,000원</td></tr>
+    <tr><th scope="row">노트북 가성비</th><td>비즈니스 노트북 15인치 · i5 / 8~16GB / SSD 256~512GB</td><td class="num">40,000원</td><td class="num">35,000원</td><td>—</td></tr>
+    <tr><th scope="row">노트북 고급</th><td>초경량 프리미엄 노트북 14~15인치 · 16GB / SSD 512GB</td><td class="num">60,000원</td><td class="num">55,000원</td><td>—</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 15는 최소 2년 약정 기준이며, 3년 약정은 월 5,000원 할인됩니다. PC 모니터 추가는 월 10,000원입니다. 모든 금액은 부가세(VAT) 별도이고, 복합기와 같은 계약으로 세금계산서를 발행합니다.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 16. 팩스·스캔 사무실 원스톱 구성 예시 (3년 약정 · VAT 별도)</caption>
+    <thead><tr><th scope="col">구성</th><th scope="col">복합기 + 팩스 옵션</th><th scope="col">PC·노트북·모니터</th><th scope="col">합계 (VAT 별도)</th><th scope="col">VAT 포함</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">팩스·스캔 쓰는 5인 사무실</th><td>엡손 L6191 25,000원 + 팩스 옵션 10,000원</td><td>PC 가성비 2대 58,000원 · 모니터 2대 20,000원 · 노트북 가성비 1대 35,000원</td><td class="num">148,000원</td><td class="num">162,800원</td></tr>
+    <tr><th scope="row">팩스·스캔 쓰는 10인 사무실</th><td>캐논 iR C3222 80,000원 + 팩스 옵션 10,000원</td><td>PC 가성비 3대 87,000원 · PC 고급 1대 49,000원 · 모니터 4대 40,000원 · 노트북 가성비 2대 70,000원</td><td class="num">336,000원</td><td class="num">369,600원</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p class="table-note">표 16은 3년 약정 기준입니다. 첫 번째 예시는 25,000 + 10,000 + 58,000 + 20,000 + 35,000 = 148,000원(VAT 14,800원 · 합계 162,800원), 두 번째 예시는 80,000 + 10,000 + 87,000 + 49,000 + 40,000 + 70,000 = 336,000원(VAT 33,600원 · 합계 369,600원)입니다.</p>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/pc-budget.png" alt="사무용 데스크탑 PC 가성비 본체 상품 이미지" width="1024" height="1024" loading="lazy"></div>
+      <figcaption>사무용 데스크탑 PC 가성비 (3년 약정 월 29,000원 · 2년 약정 34,000원 · VAT 별도). 복합기와 같은 계약으로 렌탈하고 같은 날 설치합니다.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="img-wrap"><img src="../assets/img/laptop-budget.png" alt="비즈니스 노트북 15인치 가성비 상품 이미지" width="1024" height="1024" loading="lazy"></div>
+      <figcaption>비즈니스 노트북 15인치 가성비 (3년 약정 월 35,000원 · 2년 약정 40,000원 · VAT 별도). 외근이 있는 사무실에서 복합기와 함께 같은 날 세팅합니다.</figcaption>
+    </figure>
+</section>
+
+<section id="questions">
+<h2>렌탈 업체 고를 때 꼭 확인해야 할 3가지 질문 — 팩스·스캔·SMB 세팅 도입 체크리스트</h2>
+<p>팩스·스캔 세팅은 설치 당일 한 번에 끝내야 하는 작업입니다. 팩스·스캔은 2~3년 약정이라 계약 후 조건을 되돌리기 어려우니, 견적을 받을 때 아래 3가지 질문을 그대로 물어보고 답을 남겨 두세요.</p>
+    <div class="table-wrap">
+    <table>
+    <caption>표 17. 렌탈 업체 선택 전 확인할 3가지 질문과 마이프린터 기준</caption>
+    <thead><tr><th scope="col">질문</th><th scope="col">확인할 내용</th><th scope="col">마이프린터 기준</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Q1. 우리 회선(일반 전화선·인터넷 전화)과 스캔 방식(스캔-투-메일·SMB)을 지원하는 기종인가요? 팩스 옵션 비용과 SMB 버전(SMB v2/v3)을 확인했나요?</th><td>팩스 회선 종류(PSTN·VoIP) 지원, 팩스 옵션 월 요금, SMB v2/v3 지원, 스캔-투-메일(SMTP·SSL/TLS), ADF 양면 스캔, A3 컬러, 기본매수(흑백·컬러), 초과 단가</td><td>팩스 옵션 월 10,000원(VAT 별도 · VAT 포함 11,000원) · 통신사 회선 이용료 별도 · 최근 기종 SMB v2/v3 지원(구형 기종은 상담 확인) · 스캔-투-메일 SMTP 465 SSL/TLS·587 STARTTLS · ADF 양면 스캔은 캐논 iR C3222·C3226·C3822, 신도리코 D450, 엡손 L6191은 30매 ADF · 기본매수 흑백 100~1,000매·컬러 100매(무한잉크 500매, L6191 월 100매) · 초과 흑백 장당 10원·컬러 장당 100원</td></tr>
+    <tr><th scope="row">Q2. 설치 당일에 SMTP·앱 비밀번호, SMB 공유폴더 권한·방화벽, Windows·Mac 드라이버와 스캔 앱까지 세팅해 주나요? 토너·설치비·보증금은 어떻게 되나요?</th><td>설치 당일 네트워크·드라이버·스캔·팩스 세팅 범위, 소모품 무상 범위와 전달 방법, 설치비·출장비·회수비, 보증금, 부가세·세금계산서</td><td>설치 당일 고정 IP(IP 예약) · Windows·macOS 드라이버·스캔 앱 · 스캔-투-메일(SMTP·앱 비밀번호·주소록) · 스캔-투-폴더(SMB 공유폴더 권한·방화벽) · 팩스 옵션 송·수신 테스트 · 서울·경기 당일·익일 설치 / 전국 신속 설치 · 정품 토너·잉크·드럼 무상(용지 제외) · 기본 택배 발송, 긴급 시 직접 방문 전달 · 설치비·출장비·회수비 0원 · 보증금 0원(무보증) · 부가세 별도 · 정식 세금계산서 발행</td></tr>
+    <tr><th scope="row">Q3. 운영 중 팩스 끊김·SMB 스캔 실패·메일 차단 같은 오류가 생기면 언제 방문하나요? 방문 A/S 기준·대체기 교체·단기 렌탈은 어떻게 되나요?</th><td>방문 A/S 기준·대체기, 업력·엔지니어 수, 설치 가능 지역, 세금계산서 발행 방식, 단기 최소 기간</td><td>평일 09:00~18:00, 낮 12시 이전 접수 당일·이후 익일 방문 · 수리 지연 시 대체기 교체 · 업력 14년 차·전담 엔지니어 5명 보유 · 서울·경기 당일·익일 설치 / 전국 신속 설치 · 사업장별 또는 통합 세금계산서 · 복합기 단기 렌탈 최소 6개월</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <h3>도입 전 체크리스트</h3>
+    <ul class="checklist">
+    <li><b>팩스 회선</b> — 일반 전화선(PSTN)인지 인터넷 전화(VoIP)인지, VoIP라면 통신사·요금제가 팩스(T.38)를 지원하는지 확인했는가</li>
+    <li><b>팩스 번호</b> — 팩스에 쓸 번호(대표번호·직통번호)와 발신 번호를 정했는가</li>
+    <li><b>팩스 옵션 비용</b> — 월 10,000원(VAT 별도)과 통신사 회선 이용료(별도)를 예산에 넣었는가</li>
+    <li><b>PC 팩스·수신 전달</b> — PC에서 팩스로 보낼 일이 있는지, 수신 팩스를 메일·폴더로 받을 필요가 있는지 정했는가</li>
+    <li><b>스캔 방식</b> — 스캔-투-메일·스캔-투-폴더(SMB)·PC 스캔 중 주로 쓸 방식을 골랐는가</li>
+    <li><b>발신 메일 계정</b> — 스캔 발신 전용 계정을 정하고, POP3/SMTP 사용 설정과 앱 비밀번호를 준비했는가(네이버·구글 2단계 인증)</li>
+    <li><b>스캔 받을 PC</b> — 전원을 끄지 않고(절전 안 함) 고정 IP로 둘 PC를 정했는가</li>
+    <li><b>공유폴더·계정</b> — 스캔 받을 폴더와 전용 계정(아이디·비밀번호), 쓰기 권한을 준비했는가</li>
+    <li><b>네트워크·방화벽</b> — 네트워크 프로필 '개인용/전용', 파일 및 프린터 공유(방화벽) 허용을 확인했는가</li>
+    <li><b>Mac 사용 여부</b> — macOS 기기가 있는지, AirPrint로 충분한지 제조사 드라이버·스캔 앱이 필요한지 정했는가</li>
+    <li><b>문서·해상도</b> — 계약서·증빙 등 300dpi 컬러 문서와 일반 보관용 200dpi 흑백 문서를 구분했는가</li>
+    <li><b>ADF 양면 스캔</b> — 문서 뭉치를 양면으로 스캔할 일이 많은가(캐논 iR C3222·C3226·C3822, 신도리코 D450, 엡손 L6191 30매 ADF)</li>
+    <li><b>월 출력량</b> — 최근 한 달 흑백·컬러 장수를 나눠 확인했는가(1,000 / 3,000 / 10,000매)</li>
+    <li><b>PC·노트북 대수</b> — 함께 렌탈할 PC·노트북·모니터 대수와 사양(가성비/고급)을 정했는가(최소 2년, 3년 약정 시 월 5,000원 할인, 모니터 추가 월 10,000원)</li>
+    <li><b>약정·옵션</b> — 복합기 3년 기본(2년 월 2만 원 추가)·엡손 L6191 5년 약정·팩스 옵션 월 1만 원·단기 최소 6개월을 확인했는가</li>
+    <li><b>비용·A/S 조건</b> — 보증금 0원(무보증), 설치비·출장비·회수비 0원, VAT 별도, 평일 09:00~18:00·낮 12시 이전 접수 당일 방문·수리 지연 시 대체기 교체, 정식 세금계산서를 확인했는가</li>
+    </ul>
+    <p class="table-note">도입 전 체크리스트는 상담에서 그대로 확인해 드립니다. 설치 전 준비사항은 <a href="/articles/copier-installation-prep-network-setup-guide.html">복합기 설치 전 사무실 준비사항과 설치 당일 네트워크·스캔·팩스 세팅 가이드</a>, 용지 걸림·네트워크 인쇄 오류는 <a href="/articles/paper-jam-network-error-as-guide.html">복합기 용지 걸림·네트워크 인쇄 오류 예방과 방문 A/S 접수 기준</a>, 초과 매수 계산은 <a href="/articles/monthly-overage-fee-calculation-guide.html">복합기 렌탈 초과 매수 계산법과 추가 요금 줄이는 법</a>에서 비교해 볼 수 있습니다.</p>
+</section>
+
+<section id="faq">
+<h2>자주 묻는 질문</h2>
+  <div class="faq">
+      <details>
+        <summary><span class="q">Q</span><span>복합기 팩스는 일반 전화선(PSTN)과 인터넷 전화(VoIP) 중 어느 쪽이 좋나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>일반 전화선(PSTN)이 팩스 신호를 그대로 보내 안정성이 가장 높습니다. 인터넷 전화(VoIP)는 통신사·요금제가 팩스(T.38)를 지원하면 쓸 수 있지만, 요금제에 따라 팩스가 아예 안 되거나 끊김이 생길 수 있어 설치 전에 통신사에 지원 여부를 확인해야 합니다. 지원되지 않으면 PSTN 회선으로 전환하거나 별도 팩스 회선을 신청하는 것이 해결책입니다. 마이프린터 팩스 옵션은 월 10,000원(VAT 별도)이며 통신사 회선 이용료는 별도입니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>팩스 옵션 비용은 얼마이고 PC 팩스도 되나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>팩스 옵션은 월 10,000원(VAT 별도 · VAT 포함 11,000원) 추가이고, 2년 약정은 월 2만 원이 더해집니다(기본 3년 약정, 엡손 L6191은 5년 약정 기본). 팩스 옵션을 더한 월 요금은 엡손 L6191 35,000원·HP 오피스젯 8710 40,000원·교세라 5526 50,000원·신도리코 D321 60,000원·캐논 iR C3222 90,000원·캐논 iR C3226 100,000원·신도리코 D450·캐논 iR C3822 110,000원입니다(VAT 별도). PC 팩스는 복합기에 PC-FAX 드라이버를 설치해 PC 문서를 종이 출력 없이 팩스로 보내는 기능이며, 기종·OS별 지원을 상담에서 확인합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>스캔-투-메일이 안 될 때 가장 먼저 확인할 것은 무엇인가요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>① 메일 서비스에서 앱 비밀번호를 발급해 복합기에 등록했는지 ② 환경설정의 POP3/SMTP 사용이 &#x27;사용함&#x27;인지 ③ 포트를 465(SSL/TLS) 또는 587(STARTTLS)로 맞췄는지(25번 포트는 차단되는 경우가 많음) ④ 스캔 파일이 메일 용량 제한을 넘지 않는지를 확인합니다. 네이버는 POP3/SMTP 사용 설정과 앱 비밀번호, 구글은 2단계 인증 후 앱 비밀번호가 필요합니다. 그래도 안 되면 기기 화면의 오류 코드를 적어 010-2966-9719로 접수하면 됩니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>스캔-투-폴더(SMB)가 갑자기 안 되면 어떻게 하나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>대개 ① 스캔 받는 PC가 꺼졌거나 절전에 들어간 경우 ② PC IP가 바뀐 경우 ③ PC 계정 비밀번호를 바꾼 경우 ④ 네트워크 프로필이 &#x27;공용&#x27;으로 바뀌거나 방화벽이 파일 공유를 막은 경우입니다. PC 전원 옵션을 &#x27;절전 안 함&#x27;으로 두고, 공유기에서 IP 예약을 걸고, 공유 권한을 &#x27;변경(쓰기)&#x27;으로 설정하세요. Windows 11은 SMB1을 기본으로 끄므로 복합기의 SMB v2/v3 지원도 확인해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>Mac(AirPrint)에서 인쇄는 되는데 스캔이 안 됩니다. 어떻게 하나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>AirPrint로 잡힌 프린터는 드라이버 없이 인쇄되지만 스캔 메뉴가 함께 나오지 않는 경우가 많습니다. 제조사 macOS 드라이버를 설치한 뒤 시스템 설정 &gt; 프린터 및 스캐너에서 IP 탭으로 복합기 IP를 직접 추가하면 스캔 앱(TWAIN)·팩스 드라이버를 쓸 수 있습니다. 여러 장을 폴더에 모으는 스캔은 Mac 파일 공유를 켜고 &#x27;읽기 및 쓰기&#x27; 권한을 준 공유 폴더로 스캔-투-폴더(SMB)를 쓰는 편이 편합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>A/S를 접수하면 언제 방문하나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>평일 09:00~18:00 운영하며, 낮 12시(정오) 이전 접수 건은 당일 방문, 낮 12시 이후 접수 건은 익일 방문합니다. 전화·원격으로 증상을 먼저 확인한 뒤 기사가 방문하고, 수리가 오래 걸릴 경우 대체기 교체를 지원합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>업력과 방문 A/S 인력은 어떻게 되나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>마이프린터는 업력 14년 차 복합기 렌탈 업체로, 전담 엔지니어 5명을 보유하고 있습니다. 대부분 1~2인 소규모로 운영되어 A/S 대응이 늦어지는 업체와 달리 직원이 많아 빠르고 안정적인 방문 A/S가 가능합니다. A/S는 평일 09:00~18:00에 운영하며, 낮 12시(정오) 이전 접수 건은 당일 방문, 이후 접수 건은 익일 방문합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>토너·소모품은 어떻게 받나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>정품 토너·잉크·드럼 등 소모품은 렌탈료에 포함되어 무상으로 지원합니다(용지 제외). 기본은 택배로 발송하고, 급한 경우 직접 방문해 전달합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>단기 렌탈이나 약정 만료 후 교체도 되나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>복합기 단기 렌탈은 최소 6개월부터 가능하며 설치비·출장비·회수비가 무료입니다. 약정 만료 교체 고객은 기존 장비 철수와 새 장비 설치 일정을 맞춰 끊김 없이 교체할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span>보증금이 있나요?</span><span class="chev">▾</span></summary>
+        <div class="a"><p>보증금은 없습니다(0원 · 무보증). 마이프린터는 렌탈 계약 시 보증금을 받지 않아 초기 부담 없이 시작할 수 있으며, 설치비·출장비·회수비도 무료입니다.</p></div>
+      </details>
+  </div>
+</section>
+
+<section class="article-cta" id="quote">
+  <h2>문자로 견적 받기 · 본몰 상품 보기</h2>
+  <p>아래 항목을 채워 010-2966-9719로 문자 보내 주시면 출력량에 맞는 기종과 월 렌탈료를 정리해 드립니다. 전화 상담도 같은 번호이며 평일 09:00~18:00에 연결됩니다.</p>
+  <div class="actions">
+    <a class="btn btn-sms" href="sms:01029669719?body=%5B%EB%A7%88%EC%9D%B4%ED%94%84%EB%A6%B0%ED%84%B0%20%EA%B0%80%EC%9D%B4%EB%93%9C%5D%20%EB%B3%B5%ED%95%A9%EA%B8%B0%20%ED%8C%A9%EC%8A%A4%C2%B7%EC%8A%A4%EC%BA%94%28%EC%8A%A4%EC%BA%94-%ED%88%AC-%EB%A9%94%EC%9D%BC%C2%B7SMB%29%C2%B7Mac%20%EC%97%B0%EB%8F%99%20%EB%A0%8C%ED%83%88%20%EB%AC%B8%EC%9D%98%0A%C2%B7%20%EC%A7%80%EC%97%AD%3A%0A%C2%B7%20%EC%97%85%EC%A2%85%3A%0A%C2%B7%20%ED%95%84%EC%9A%94%20%EA%B8%B0%EB%8A%A5%3A%20%28%ED%8C%A9%EC%8A%A4%20%2F%20%EC%8A%A4%EC%BA%94-%ED%88%AC-%EB%A9%94%EC%9D%BC%20%2F%20%EC%8A%A4%EC%BA%94-%ED%88%AC-%ED%8F%B4%EB%8D%94%20SMB%20%2F%20Mac%20%EC%97%B0%EB%8F%99%29%0A%C2%B7%20%ED%8C%A9%EC%8A%A4%20%ED%9A%8C%EC%84%A0%3A%20%28%EC%9D%BC%EB%B0%98%20%EC%A0%84%ED%99%94%EC%84%A0%20PSTN%20%2F%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EC%A0%84%ED%99%94%20VoIP%20%2F%20%EC%97%86%EC%9D%8C%29%0A%C2%B7%20%EC%82%AC%EC%9A%A9%20PC%20%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%3A%20%28Windows%20%2F%20macOS%29%0A%C2%B7%20%EC%9B%94%20%ED%9D%91%EB%B0%B1%20%EC%9E%A5%EC%88%98%3A%0A%C2%B7%20%EC%9B%94%20%EC%BB%AC%EB%9F%AC%20%EC%9E%A5%EC%88%98%3A%0A%C2%B7%20A3%20%ED%95%84%EC%9A%94%20%EC%97%AC%EB%B6%80%3A%0A%C2%B7%20PC%C2%B7%EB%85%B8%ED%8A%B8%EB%B6%81%C2%B7%EB%AA%A8%EB%8B%88%ED%84%B0%20%ED%95%84%EC%9A%94%20%EB%8C%80%EC%88%98%3A%20%28PC%20%2F%20%EB%85%B8%ED%8A%B8%EB%B6%81%20%2F%20%EB%AA%A8%EB%8B%88%ED%84%B0%29%0A%C2%B7%20%EC%84%A4%EC%B9%98%20%ED%9D%AC%EB%A7%9D%EC%9D%BC%3A">문자 견적 보내기</a>
+    <a class="btn btn-primary" href="tel:01029669719">전화 상담 010-2966-9719</a>
+  </div>
+  <p class="sms-template"><b>문자에 적을 내용</b><br>[마이프린터 가이드] 복합기 팩스·스캔(스캔-투-메일·SMB)·Mac 연동 렌탈 문의<br>· 지역:<br>· 업종:<br>· 필요 기능: (팩스 / 스캔-투-메일 / 스캔-투-폴더 SMB / Mac 연동)<br>· 팩스 회선: (일반 전화선 PSTN / 인터넷 전화 VoIP / 없음)<br>· 사용 PC 운영체제: (Windows / macOS)<br>· 월 흑백 장수:<br>· 월 컬러 장수:<br>· A3 필요 여부:<br>· PC·노트북·모니터 필요 대수: (PC / 노트북 / 모니터)<br>· 설치 희망일:</p>
+  <ul class="shop-links">
+          <li><a href="https://www.hprinter.co.kr/product/detail.html?product_no=2245" target="_blank" rel="noopener">캐논 흑백 레이저 소형 프린터 (월 20,000원 · 기본 100매 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/detail.html?product_no=2246" target="_blank" rel="noopener">엡손 L6191 A4 컬러 무한잉크 복합기 (5년 약정 월 25,000원~ · 기본 100매 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/무한잉크프린터임대-hp-컬러복합기렌탈-8710-사무실-사무용-복사-팩스-스캔/78/" target="_blank" rel="noopener">HP 오피스젯 8710 — A4 컬러 무한잉크 (월 30,000원 · 500매 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/캐논-gx7192-a4복합기-무한잉크/914/" target="_blank" rel="noopener">캐논 GX7192 — A4 컬러 무한잉크 (월 35,000원 · 500매 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">교세라 5526 — A4 컬러 레이저 (월 40,000원 · 흑백 100·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/신도리코-d321-컬러-레이저복합기-새상품-기본매수흑백0매-컬러-0매/593/" target="_blank" rel="noopener">신도리코 D321 — A3 컬러 레이저 신품 (월 50,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/리코-c2000-컬러-레이저복합기-새상품/910/" target="_blank" rel="noopener">리코 C2000 — A3 컬러 레이저 신품 (월 70,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/캐논-ir-c3222-기본매수흑백-1000매-컬러-100매/596/" target="_blank" rel="noopener">캐논 iR C3222 — A3 컬러 레이저 (월 80,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/캐논-ir-c3226-기본매수흑백-1000매-컬러-100매/595/" target="_blank" rel="noopener">캐논 iR C3226 — A3 컬러 레이저 (월 90,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/신도리코-d450-컬러-레이저복합기-새상품-기본매수흑백-1000매-컬러-100매/799/" target="_blank" rel="noopener">신도리코 D450 — A3 컬러 레이저 신품 (월 100,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/캐논-ir-c3822-기본매수흑백-1000매-컬러-100매/594/" target="_blank" rel="noopener">캐논 iR C3822 — A3 컬러 레이저 (월 100,000원 · 흑백 1,000·컬러 100 · VAT 별도)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/list.html?cate_no=370" target="_blank" rel="noopener">사무용 PC·노트북 4종 보기 (컴퓨터 카테고리)</a></li>
+          <li><a href="https://pf.kakao.com/_JBNxaj/chat" target="_blank" rel="noopener">카카오톡 견적요청 (pf.kakao.com/_JBNxaj/chat)</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">마이프린터 렌탈상품 전체 기종 보기</a></li>
+  </ul>
+</section>
+
+<div class="related">
+  <h2>함께 보면 좋은 가이드</h2>
+  <div class="cards">
+        <article class="card">
+          <a class="thumb" href="/articles/copier-installation-prep-network-setup-guide.html" aria-label="복합기 설치 전 사무실 준비사항과 설치 당일 네트워크·스캔·팩스 세팅 가이드 — 전원·랜선·공유폴더·PC 드라이버 기준">
+            <img src="/assets/img/canon-c3222.png" alt="캐논 iR C3222 A3 컬러 레이저 복합기 실물 사진" loading="lazy">
+          </a>
+          <div class="body">
+            <span class="chip warm">설치·세팅 실무</span>
+            <h3><a href="/articles/copier-installation-prep-network-setup-guide.html">복합기 설치 전 사무실 준비사항과 설치 당일 네트워크·스캔·팩스 세팅 가이드 — 전원·랜선·공유폴더·PC 드라이버 기준</a></h3>
+            <a class="more" href="/articles/copier-installation-prep-network-setup-guide.html">가이드 읽기 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="/articles/paper-jam-network-error-as-guide.html" aria-label="복합기 용지 걸림·네트워크 인쇄 오류 예방과 방문 A/S 접수 기준 — 자가 점검·대체기 교체·월 유지비 가이드">
+            <img src="/assets/img/canon-c3226.png" alt="캐논 iR C3226 A3 컬러 레이저 복합기 실물 사진" loading="lazy">
+          </a>
+          <div class="body">
+            <span class="chip warm">기종·운영·문제해결</span>
+            <h3><a href="/articles/paper-jam-network-error-as-guide.html">복합기 용지 걸림·네트워크 인쇄 오류 예방과 방문 A/S 접수 기준 — 자가 점검·대체기 교체·월 유지비 가이드</a></h3>
+            <a class="more" href="/articles/paper-jam-network-error-as-guide.html">가이드 읽기 →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="/articles/monthly-overage-fee-calculation-guide.html" aria-label="복합기 렌탈 초과 매수 계산법과 추가 요금 줄이는 법 — 기본매수 100매~1,000매·월 출력량별 총비용">
+            <img src="/assets/img/canon-c3222.png" alt="캐논 iR C3222 A3 컬러 레이저 복합기" loading="lazy">
+          </a>
+          <div class="body">
+            <span class="chip warm">요금·비용</span>
+            <h3><a href="/articles/monthly-overage-fee-calculation-guide.html">복합기 렌탈 초과 매수 계산법과 추가 요금 줄이는 법 — 기본매수 100매~1,000매·월 출력량별 총비용</a></h3>
+            <a class="more" href="/articles/monthly-overage-fee-calculation-guide.html">가이드 읽기 →</a>
+          </div>
+        </article>
+  </div>
+</div>
+  </article>
+  <aside class="toc" aria-label="목차">
+    <strong>이 글의 목차</strong>
+    <ol>
+      <li><a href="#fax-line">팩스 회선·옵션·PC 팩스</a></li>
+      <li><a href="#scan-compare">스캔 방식 비교</a></li>
+      <li><a href="#scan-to-email">스캔-투-메일 세팅</a></li>
+      <li><a href="#scan-to-smb">SMB 공유폴더 세팅</a></li>
+      <li><a href="#mac">Mac(AirPrint·SMB) 연동</a></li>
+      <li><a href="#errors">송수신 오류 해결표</a></li>
+      <li><a href="#compare">통합 비교표·기종 요금</a></li>
+      <li><a href="#bundle">PC·노트북 4종·구성 예시</a></li>
+      <li><a href="#questions">업체 확인 3가지 질문</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol>
+    <div class="toc-cta"><a href="tel:01029669719">전화 상담 010-2966-9719</a></div>
+  </aside>
+</main>
+
+<section class="section alt" id="regions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">지역별 복합기렌탈</span>
+      <h2>지역별 복합기렌탈 안내 — 마이프린터 지역별 사이트</h2>
+      <p>서울·경기 주요 지역의 복합기렌탈 안내는 지역별 사이트에서 확인하실 수 있습니다. 마이프린터 본몰과 렌탈상품 전체 기종도 함께 연결했습니다.</p>
+    </div>
+    <ul class="pills region-pills" aria-label="지역별 복합기렌탈 사이트">
+      <li><a href="https://seongnam.hprinter.co.kr/" target="_blank" rel="noopener">성남복합기렌탈</a></li>
+      <li><a href="https://suwon.hprinter.co.kr/" target="_blank" rel="noopener">수원복합기렌탈</a></li>
+      <li><a href="https://anyang.hprinter.co.kr/" target="_blank" rel="noopener">안양복합기렌탈</a></li>
+      <li><a href="https://dongtan.hprinter.co.kr/" target="_blank" rel="noopener">동탄복합기렌탈</a></li>
+      <li><a href="https://hwaseong.hprinter.co.kr/" target="_blank" rel="noopener">화성복합기렌탈</a></li>
+      <li><a href="https://yongin.hprinter.co.kr/" target="_blank" rel="noopener">용인복합기렌탈</a></li>
+      <li><a href="https://bundang.hprinter.co.kr/" target="_blank" rel="noopener">분당복합기렌탈</a></li>
+      <li><a href="https://pangyo.hprinter.co.kr/" target="_blank" rel="noopener">판교복합기렌탈</a></li>
+      <li><a href="https://pyeongtaek.hprinter.co.kr/" target="_blank" rel="noopener">평택복합기렌탈</a></li>
+      <li><a href="https://osan.hprinter.co.kr/" target="_blank" rel="noopener">오산복합기렌탈</a></li>
+      <li><a href="https://gangnam.hprinter.co.kr/" target="_blank" rel="noopener">강남복합기렌탈</a></li>
+      <li><a href="https://seocho.hprinter.co.kr/" target="_blank" rel="noopener">서초복합기렌탈</a></li>
+      <li><a href="https://songpa.hprinter.co.kr/" target="_blank" rel="noopener">송파복합기렌탈</a></li>
+      <li><a href="https://gangdong.hprinter.co.kr/" target="_blank" rel="noopener">강동복합기렌탈</a></li>
+      <li><a href="https://yeoksam.hprinter.co.kr/" target="_blank" rel="noopener">역삼복합기렌탈</a></li>
+      <li><a href="https://www.hprinter.co.kr/" target="_blank" rel="noopener">마이프린터 본몰 (hprinter.co.kr)</a></li>
+      <li><a href="https://www.hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">렌탈상품 전체 기종</a></li>
+      <li><a href="https://pf.kakao.com/_JBNxaj/chat" target="_blank" rel="noopener">카카오톡 견적요청</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brandline">
+          <img src="/assets/logo.jpg" alt="마이프린터" width="208" height="114">
+          <strong>마이프린터 복합기·플로터 렌탈 가이드</strong>
+        </div>
+        <p>마이프린터는 전국 렌탈·설치와 전국 지점 방문 수리를 제공합니다(평일 09:00~18:00 · 낮 12시 이전 접수 건 당일 방문, 이후 접수 건 익일 방문). 초기 설치비·출장비 무료, 정품 토너·소모품 무상(용지 제외), 모든 월 렌탈료 부가세(VAT) 별도.</p>
+        <div class="biz">
+          회사명 마이프린터 · 대표 이지훈 · 대표전화 010-2966-9719<br>
+          상담·방문 수리 평일 09:00~18:00 (전국 지점 방문 수리)<br>
+          주소 경기도 수원시 권선구 세류동 460-20<br>
+          사업자등록번호 135-24-94547 · 통신판매업 신고 제2014-수원권선-0342호<br>
+          개인정보관리책임자 이지훈 (hprinter@naver.com)
+        </div>
+        <p class="copy">COPYRIGHT © 2016 복합기렌탈 마이프린터. ALL RIGHTS RESERVED.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="https://www.hprinter.co.kr/" target="_blank" rel="noopener">마이프린터 본사 사이트</a></li>
+          <li><a href="https://www.hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">렌탈상품 전체 기종</a></li>
+          <li><a href="/articles/hospital-printer-rental-guide.html">병원·의원 복합기 렌탈 가이드</a></li>
+          <li><a href="/articles/construction-plotter-rental-guide.html">건설현장·건축설계 플로터 임대 가이드</a></li>
+          <li><a href="/articles/inkjet-vs-laser-copier-guide.html">무한잉크 vs A3 컬러 레이저 비교</a></li>
+          <li><a href="/articles/franchise-enterprise-bulk-rental-guide.html">프랜차이즈·기업 대량 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/real-estate-sales-office-copier-rental-guide.html">부동산·분양홍보관 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/monthly-overage-fee-calculation-guide.html">복합기 렌탈 초과 매수 계산법·월 출력량별 총비용</a></li>
+          <li><a href="/articles/a3-vs-a4-copier-consumables-as-guide.html">복합기 A3 vs A4 선택 기준·토너/소모품 무상·A/S</a></li>
+          <li><a href="/articles/interior-design-office-copier-rental-guide.html">인테리어·디자인 사무소 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/copier-rental-tax-invoice-expense-guide.html">복합기 렌탈 세금계산서 발행·사업자 경비처리 가이드</a></li>
+          <li><a href="/articles/church-religious-organization-copier-rental-guide.html">교회·종교기관 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/paper-jam-network-error-as-guide.html">복합기 용지 걸림·네트워크 오류·방문 A/S 가이드</a></li>
+          <li><a href="/articles/trade-ecommerce-office-copier-rental-guide.html">무역·유통·이커머스 사무실 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/copier-installation-prep-network-setup-guide.html">복합기 설치 전 준비·설치 당일 네트워크·스캔·팩스 세팅 가이드</a></li>
+          <li><a href="/articles/marketing-media-it-agency-copier-rental-guide.html">광고·마케팅·IT 에이전시 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/copier-rental-vs-purchase-tco-guide.html">복합기 렌탈 vs 구매 3년·5년 총비용(TCO) 비교 가이드</a></li>
+          <li><a href="/articles/knowledge-industry-center-office-copier-rental-guide.html">지식산업센터 입주 기업 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/office-size-copier-pc-bundle-budget-guide.html">사무실 인원수별 복합기·PC 원스톱 렌탈 조합·월 예산 가이드</a></li>
+          <li><a href="/articles/bio-rnd-pharma-office-copier-rental-guide.html">바이오·R&D·제약 기업 복합기·PC 렌탈 가이드</a></li>
+          <li><a href="/articles/copier-fax-scan-email-smb-setup-guide.html">복합기 팩스·스캔-투-메일·SMB 세팅·오류 해결 가이드</a></li>
+          <li><a href="https://pf.kakao.com/_JBNxaj/chat" target="_blank" rel="noopener">카카오톡 견적요청</a></li>
+          <li><a href="/llms.txt">llms.txt (AI 검색용 사이트 요약)</a></li>
+          <li><a href="/sitemap.xml">사이트맵</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong class="fcol-title">지역별 복합기렌탈</strong>
+        <ul>
+          <li><a href="https://seongnam.hprinter.co.kr/" target="_blank" rel="noopener">성남복합기렌탈</a></li>
+          <li><a href="https://suwon.hprinter.co.kr/" target="_blank" rel="noopener">수원복합기렌탈</a></li>
+          <li><a href="https://anyang.hprinter.co.kr/" target="_blank" rel="noopener">안양복합기렌탈</a></li>
+          <li><a href="https://dongtan.hprinter.co.kr/" target="_blank" rel="noopener">동탄복합기렌탈</a></li>
+          <li><a href="https://hwaseong.hprinter.co.kr/" target="_blank" rel="noopener">화성복합기렌탈</a></li>
+          <li><a href="https://yongin.hprinter.co.kr/" target="_blank" rel="noopener">용인복합기렌탈</a></li>
+          <li><a href="https://bundang.hprinter.co.kr/" target="_blank" rel="noopener">분당복합기렌탈</a></li>
+          <li><a href="https://pangyo.hprinter.co.kr/" target="_blank" rel="noopener">판교복합기렌탈</a></li>
+          <li><a href="https://pyeongtaek.hprinter.co.kr/" target="_blank" rel="noopener">평택복합기렌탈</a></li>
+          <li><a href="https://osan.hprinter.co.kr/" target="_blank" rel="noopener">오산복합기렌탈</a></li>
+          <li><a href="https://gangnam.hprinter.co.kr/" target="_blank" rel="noopener">강남복합기렌탈</a></li>
+          <li><a href="https://seocho.hprinter.co.kr/" target="_blank" rel="noopener">서초복합기렌탈</a></li>
+          <li><a href="https://songpa.hprinter.co.kr/" target="_blank" rel="noopener">송파복합기렌탈</a></li>
+          <li><a href="https://gangdong.hprinter.co.kr/" target="_blank" rel="noopener">강동복합기렌탈</a></li>
+          <li><a href="https://yeoksam.hprinter.co.kr/" target="_blank" rel="noopener">역삼복합기렌탈</a></li>
+          <li><a href="https://www.hprinter.co.kr/" target="_blank" rel="noopener">마이프린터 본몰 (hprinter.co.kr)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="callbar">
+  <a class="c1" href="tel:01029669719">전화 상담</a>
+  <a class="c2" href="sms:01029669719?body=%5B%EB%A7%88%EC%9D%B4%ED%94%84%EB%A6%B0%ED%84%B0%20%EA%B0%80%EC%9D%B4%EB%93%9C%5D%20%EB%B3%B5%ED%95%A9%EA%B8%B0%C2%B7%ED%94%8C%EB%A1%9C%ED%84%B0%20%EB%A0%8C%ED%83%88%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%C2%B7%20%EC%A7%80%EC%97%AD%3A%0A%C2%B7%20%EC%97%85%EC%A2%85%3A%0A%C2%B7%20%EC%9B%94%20%ED%9D%91%EB%B0%B1%20%EC%9E%A5%EC%88%98%3A%0A%C2%B7%20%EC%9B%94%20%EC%BB%AC%EB%9F%AC%20%EC%9E%A5%EC%88%98%3A%0A%C2%B7%20A3%20%ED%95%84%EC%9A%94%20%EC%97%AC%EB%B6%80%3A">문자 견적</a>
+</div>
+</body>
+</html>
