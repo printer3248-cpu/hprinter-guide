@@ -111,6 +111,8 @@ em { font-style: normal; }
 .btn-sms:hover { background: #177a41; }
 .btn-outline { background: #fff; color: var(--ink) !important; border-color: var(--line-strong); }
 .btn-outline:hover { background: var(--bg-soft); }
+.btn-calc { background: #f2b134; color: #2a1c00 !important; }
+.btn-calc:hover { background: #e2a01f; }
 
 /* ---------- hero (hub) ---------- */
 .hero {
@@ -258,6 +260,19 @@ td.num, th.num { white-space: nowrap; }
 .cta-band .btn-outline:hover { background: rgba(255, 255, 255, .1); }
 .cta-band .btn-primary { background: #fff; color: var(--brand) !important; }
 .cta-band .btn-primary:hover { background: #eaf1ff; }
+
+/* ---------- 30초 맞춤 렌탈료 계산기 CTA (전 기종 단가표 아래) ---------- */
+.calc-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  margin-top: 30px; padding: 24px 26px; border-radius: 16px;
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 100%);
+  border: 1px solid var(--line); border-left: 5px solid #f2b134;
+}
+.calc-cta > div { flex: 1 1 420px; }
+.calc-cta-k { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand-2); margin-bottom: 6px; }
+.calc-cta h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; letter-spacing: -.03em; color: var(--ink); }
+.calc-cta p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; }
+.calc-cta .btn { flex: 0 0 auto; }
 
 /* ---------- footer ---------- */
 .site-footer { background: #0f1622; color: #aeb9c9; font-size: 13.5px; padding: 32px 0 90px; }
