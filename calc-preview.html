@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30초 맞춤 렌탈료 계산기 | 마이프린터</title>
+<meta name="description" content="업종·인원·월 출력량·A3 여부만 고르면 마이프린터 복합기 추천 기종과 월 렌탈료를 30초 만에 계산해 드립니다. 보증금 0원 · 설치비 0원.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<style>
+:root{
+  --ink:#0b1523; --ink2:#16273d; --body:#3d4a5c; --muted:#6b7789; --line:#e3e8f0;
+  --bg:#f5f7fb; --card:#ffffff; --brand:#1b3f8f; --brand-soft:#eef3fc; --accent:#f2b134;
+  --accent-ink:#2a1c00; --ok:#0f9d6e; --warn:#b96a00;
+  --c:#00a8c5; --m:#d6336c; --y:#f2b705;
+  --shadow:0 10px 30px rgba(11,21,35,.07); --shadow-sm:0 4px 14px rgba(11,21,35,.05);
+  --radius:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.28;letter-spacing:-.03em}
+p{margin:0}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 상단 바 · 헤더 ─────────────────────────────── */
+.topbar{background:var(--ink);color:#b9c8db;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.topbar b{color:#fff;font-weight:700}
+.topbar a{color:#ffd489;text-decoration:none;font-weight:700}
+.topbar .pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(242,177,52,.18);color:#ffd489;font-size:11px;font-weight:700;vertical-align:1px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:14px;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand img{height:40px;width:auto}
+.brand .divider{width:1px;height:26px;background:var(--line)}
+.brand .tool{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--ink2);font-size:14px;font-weight:700;padding:8px 12px;border-radius:9px}
+.nav a:hover{background:#eef2f9;color:var(--brand)}
+.header-cta{display:inline-flex;align-items:center;gap:7px;background:#fee500;color:#3c1e1e;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.header-cta:hover{filter:brightness(.96)}
+@media(max-width:860px){.nav{display:none}.header-cta{margin-left:auto}}
+@media(max-width:640px){.brand .divider,.brand .tool{display:none}.header-cta{margin-left:auto}}
+@media(max-width:520px){.brand img{height:32px}.header-cta{padding:9px 13px;font-size:13px}.topbar .hours{display:none}.topbar .wrap{font-size:12px}}
+
+/* ── 히어로 ─────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#0a1421 0%,#122a44 58%,#173a5c 100%);color:#c9d6e6}
+.hero::before{content:"";position:absolute;top:-200px;right:0;width:min(460px,90vw);height:460px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.20),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--c),var(--m),var(--y),#262626)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center;padding-top:38px;padding-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#ffd489;background:rgba(242,177,52,.12);border:1px solid rgba(242,177,52,.32);padding:5px 12px;border-radius:999px}
+.hero h1{color:#fff;font-size:clamp(27px,3.6vw,42px);margin:14px 0 0;letter-spacing:-.04em}
+.hero h1 .hl{color:#ffd489}
+.hero-sub{margin-top:12px;font-size:15.5px;color:#cfdae8;max-width:34em}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.hero-chips li{position:relative;padding:6px 13px 6px 30px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:700;color:#eaf1fa}
+.hero-chips li::before{content:"";position:absolute;left:12px;top:12px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.hero-steps{list-style:none;margin:0;padding:16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);display:grid;gap:8px;backdrop-filter:blur(6px)}
+.hero-steps li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#cfdae8}
+.hero-steps li b{width:24px;height:24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.hero-steps li strong{color:#fff;margin-right:4px}
+.hero-steps .go{display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.2);font-size:12.5px;color:#ffd489;font-weight:700}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:20px;padding-top:30px;padding-bottom:32px}.hero-steps{grid-template-columns:repeat(2,1fr);display:grid}}
+@media(max-width:520px){.hero-steps{grid-template-columns:1fr}.hero-sub{font-size:14.5px}}
+
+/* ── 계산기 레이아웃 ─────────────────────────────── */
+.calc{padding:28px 0 8px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(350px,.92fr);gap:24px;align-items:start}
+@media(max-width:1000px){.calc-grid{grid-template-columns:1fr}}
+
+.steps{display:grid;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 20px;box-shadow:var(--shadow-sm)}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step-num{width:30px;height:30px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex-shrink:0}
+.step-head h2{font-size:18.5px}
+.step-head .hint{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+@media(max-width:520px){.panel{padding:17px 15px 16px;border-radius:16px}.step-head h2{font-size:17px}.step-head .hint{display:none}}
+
+/* 선택 타일 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(max-width:640px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:86px;padding:12px 8px 11px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;color:var(--ink2);font-size:14.5px;font-weight:700;letter-spacing:-.02em;text-align:center;transition:border-color .15s,background .15s,box-shadow .15s,transform .1s}
+.tile:hover{border-color:#b9c6dd;background:#f8faff}
+.tile:active{transform:scale(.985)}
+.tile svg{width:26px;height:26px;color:var(--brand);flex-shrink:0}
+.tile small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:1px}
+.tile.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);box-shadow:0 0 0 3px rgba(27,63,143,.10)}
+.tile.on small{color:#3f5c9c}
+.tile .tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;display:none;place-items:center}
+.tile.on .tick{display:grid}
+.tile .tick svg{width:12px;height:12px;color:#fff}
+
+/* 세그먼트 */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;letter-spacing:-.02em;transition:border-color .15s,background .15s,color .15s}
+.seg button:hover{border-color:#b9c6dd}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:400px){.seg{grid-template-columns:repeat(2,1fr)}}
+
+/* 슬라이더 */
+.slider-row{margin-top:10px;padding:13px 15px 9px;background:#f8fafd;border:1px solid var(--line);border-radius:14px}
+.slider-row:first-of-type{margin-top:14px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.slider-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dot.bw{background:#2b3a55}
+.dot.color{background:linear-gradient(135deg,var(--c),var(--m) 55%,var(--y))}
+.slider-val{font-size:13px;color:var(--muted);font-weight:600}
+.slider-val b{font-size:21px;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.slider-val small{font-size:12px;color:var(--muted);margin-left:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;margin:13px 0 6px;background:linear-gradient(to right,var(--brand) 0%,var(--brand) var(--p,20%),#dbe3ef var(--p,20%),#dbe3ef 100%);cursor:pointer;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--brand);box-shadow:0 2px 8px rgba(11,21,35,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--brand);box-shadow:0 2px 8px rgba(11,21,35,.25);cursor:pointer}
+input[type=range].color-range{background:linear-gradient(to right,#7a4bc2 0%,#7a4bc2 var(--p,20%),#dbe3ef var(--p,20%),#dbe3ef 100%)}
+input[type=range].color-range::-webkit-slider-thumb{border-color:#7a4bc2}
+.slider-ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#98a4b5;padding:0 1px 2px}
+.preset-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.link-btn{appearance:none;border:0;background:none;padding:0;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* PC 옵션 */
+.pc-box{margin-top:12px;padding:13px 13px 12px;border:1px dashed #c5d1e4;border-radius:14px;background:#f8fafd}
+.pc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:520px){.pc-grid{grid-template-columns:1fr}}
+.pc-opt{appearance:none;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;cursor:pointer;color:var(--ink2);transition:border-color .15s,background .15s,box-shadow .15s}
+.pc-opt:hover{border-color:#b9c6dd}
+.pc-opt.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(27,63,143,.10)}
+.pc-opt .pc-name{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14.5px;font-weight:800;color:var(--ink)}
+.pc-opt.on .pc-name{color:var(--brand)}
+.pc-opt .pc-spec{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.pc-opt .pc-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:12.5px;color:var(--body);font-weight:600}
+.pc-opt .pc-price b{font-size:16.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pc-opt .pc-price em{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.pc-opt .pc-y2{display:block;font-size:11.5px;color:#96a2b3;font-weight:600;margin-top:1px}
+.pc-opt .pc-extra{display:block;font-size:11.5px;color:var(--warn);font-weight:700;margin-top:2px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.qty button{appearance:none;width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty output{min-width:34px;text-align:center;font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.pc-note{font-size:12px;color:var(--muted)}
+
+/* ── 결과 카드 ─────────────────────────────────── */
+.result{position:sticky;top:86px;background:linear-gradient(160deg,#0a1421 0%,#122a44 58%,#173a5c 100%);color:#dbe5f1;border-radius:22px;padding:24px 22px 20px;box-shadow:0 22px 46px rgba(11,21,35,.30);overflow:hidden}
+.result::before{content:"";position:absolute;top:-140px;right:0;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.17),transparent 65%);pointer-events:none}
+.result > *{position:relative}
+.res-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.res-rank{display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:999px}
+.res-fit{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#cfe0f3}
+.res-fit.ok{border-color:rgba(56,199,148,.55);color:#8fe3c4;background:rgba(15,157,110,.16)}
+.res-fit.warn{border-color:rgba(242,177,52,.55);color:#ffd489;background:rgba(242,177,52,.13)}
+.rec-link{text-decoration:none}
+.rec-name{color:#fff;font-size:24px;margin:12px 0 3px;letter-spacing:-.035em;line-height:1.25}
+.rec-tag{color:#a4b8d1;font-size:13.5px;font-weight:600}
+.rec-more{display:inline-block;margin-top:5px;font-size:12px;color:#ffd489;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(242,177,52,.4)}
+.price-block{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.price-label{font-size:13px;color:#a9bcd4;font-weight:700;letter-spacing:.01em}
+.price-big{display:flex;align-items:baseline;gap:6px;margin-top:1px}
+.price-big b{font-size:46px;letter-spacing:-.045em;color:#fff;line-height:1.12;font-variant-numeric:tabular-nums;font-weight:800}
+.price-big span{font-size:18px;color:#cfe0f3;font-weight:700}
+.price-vat{font-size:14px;color:#b7c8dc;font-weight:600}
+.price-vat b{color:#ffd489;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.bd{margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;display:grid;gap:6px}
+.bd-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#c7d5e6}
+.bd-row span small{color:#8ea4be;font-size:11.5px;margin-left:4px}
+.bd-row b{color:#fff;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.bd-row.sum{border-top:1px dashed rgba(255,255,255,.22);padding-top:7px;margin-top:1px;font-weight:800;color:#fff}
+.bd-row.sum b{color:#ffd489}
+.bd-row.over b{color:#ffd489}
+.res-meta{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:0}
+.res-meta li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:#a9bcd4;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.res-meta li > span{flex-shrink:0;white-space:nowrap}
+.res-meta li:last-child{border-bottom:0}
+.res-meta li b{color:#fff;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.res-meta li b.ok{color:#8fe3c4}
+.res-meta li b.warn{color:#ffd489}
+.res-meta li b a{color:#ffd489;text-decoration:none;border-bottom:1px solid rgba(242,177,52,.35)}
+.total-line{margin-top:9px;padding:9px 12px;border-radius:11px;background:rgba(242,177,52,.12);border:1px solid rgba(242,177,52,.32);font-size:13px;color:#ffe2b0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.total-line b{color:#ffd489;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zero{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.zero div{background:rgba(242,177,52,.11);border:1px solid rgba(242,177,52,.34);border-radius:12px;padding:8px 4px 7px;text-align:center}
+.zero b{display:block;font-size:21px;color:#ffd489;letter-spacing:-.02em;font-weight:800;line-height:1.15}
+.zero span{font-size:11.5px;color:#d9c7a4;font-weight:700}
+.cta{display:grid;gap:8px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 14px;font-weight:800;font-size:16px;text-decoration:none;line-height:1.2;border:0;cursor:pointer;letter-spacing:-.02em}
+.btn svg{width:19px;height:19px;flex-shrink:0}
+.btn-kakao{background:#fee500;color:#3c1e1e}
+.btn-kakao:hover{filter:brightness(.96)}
+.btn-call{background:#fff;color:var(--ink);font-size:15px;padding:12px 14px}
+.btn-call:hover{background:#eef2f9}
+.btn-copy{background:transparent;color:#b7c8dc;border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700;padding:9px 12px;border-radius:12px}
+.btn-copy:hover{background:rgba(255,255,255,.07)}
+.res-note{font-size:12px;color:#8ea4be;margin-top:11px;line-height:1.6}
+.alt{margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);font-size:13px;color:#c7d5e6;line-height:1.55}
+.alt .alt-k{display:inline-block;font-size:11.5px;font-weight:800;color:#ffd489;margin-bottom:2px;letter-spacing:.02em}
+.alt b{color:#fff}
+.alt .a-price{color:#ffd489;font-weight:800}
+.tip{margin-top:10px;font-size:12.8px;color:#c2d2e4;background:rgba(255,255,255,.05);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 10px 10px 0;line-height:1.6}
+@media(max-width:1000px){.result{position:static;margin-top:4px}}
+
+/* ── 적용 기종·요금표 ───────────────────────────── */
+.section{padding:44px 0 8px}
+.sec-head{max-width:760px;margin-bottom:18px}
+.sec-kicker{display:inline-block;font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.02em;background:var(--brand-soft);padding:4px 11px;border-radius:999px}
+.sec-head h2{font-size:clamp(22px,2.6vw,28px);margin:10px 0 6px}
+.sec-head p{font-size:14.5px;color:var(--muted)}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow-x:auto}
+table.rate{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+table.rate th,table.rate td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+table.rate thead th{background:#f3f6fb;color:var(--ink2);font-size:12.5px;font-weight:800;white-space:nowrap}
+table.rate tbody tr:last-child td{border-bottom:0}
+table.rate td.name{font-weight:700;color:var(--ink)}
+table.rate td.name a{text-decoration:none}
+table.rate td.name a:hover{color:var(--brand);text-decoration:underline}
+table.rate td.price{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.rate td.p{white-space:nowrap;color:var(--body)}
+table.rate .grp td{background:#fafcff;font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.02em;padding:8px 14px}
+.table-cap{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.rate-s{font-weight:500;color:#96a2b3;font-size:12px}
+.rate-note{font-weight:500;color:var(--muted);font-size:12.5px}
+.rates-mobile{display:none}
+.rc-title{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.02em;margin:8px 2px 0}
+.rc-title:first-child{margin-top:0}
+.rc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);display:grid;gap:4px}
+.rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rc-name{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.rc-name a{text-decoration:none}
+.rc-price{font-size:16.5px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rc-sub{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.rc-line{font-size:12.5px;color:var(--body);display:flex;flex-wrap:wrap;gap:2px 10px;line-height:1.55}
+.rc-line s{color:#96a2b3}
+@media(max-width:760px){.table-wrap{display:none}.rates-mobile{display:grid;gap:9px}}
+
+/* ── 계산 기준 ─────────────────────────────────── */
+.basis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.basis-grid{grid-template-columns:1fr}}
+.basis-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.basis-card h3{font-size:15.5px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.basis-card h3 span{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:12px;display:grid;place-items:center;font-weight:800}
+.basis-card p,.basis-card li{font-size:13.5px;color:var(--body);line-height:1.7}
+.basis-card ul{margin:0;padding-left:17px}
+.basis-card li + li{margin-top:2px}
+.basis-foot{margin-top:16px;padding:14px 18px;border-radius:14px;background:#f3f6fb;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ── 푸터 ──────────────────────────────────────── */
+footer{margin-top:46px;background:var(--ink);color:#93a5bd;font-size:12.5px;line-height:1.8}
+footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+footer b{color:#fff;font-weight:700}
+footer a{color:#ffd489;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- 아이콘 심볼 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-office" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h3M8 11h3M8 15h3"/></symbol>
+  <symbol id="ic-academy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20V5.5z"/><path d="M4 20a2.5 2.5 0 0 0 2.5 2.5H20"/><path d="M9 7.5h6M9 11.5h4"/></symbol>
+  <symbol id="ic-clinic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="ic-realty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M10 20.5V15h4v5.5"/></symbol>
+  <symbol id="ic-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="ic-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 5.6 4h12.8L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.2 12.3V20h13.6v-7.7"/><path d="M9.6 20v-4.8h4.8V20"/></symbol>
+  <symbol id="ic-a4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h5M10 16.5h5"/></symbol>
+  <symbol id="ic-a3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.8"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/></symbol>
+  <symbol id="ic-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3.5" y="8" width="17" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 11.5h.01"/></symbol>
+  <symbol id="ic-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ic-kakao" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-4.7 0-8.5 3-8.5 6.7 0 2.2 1.3 4.1 3.4 5.4L6 19.3l4.1-2.1c.6.1 1.3.1 1.9.1 4.7 0 8.5-3 8.5-6.7S16.7 3.5 12 3.5z"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.4 1.6a12.5 12.5 0 0 0 4.8 4.8L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div><b>마이프린터</b> · 30초 맞춤 렌탈료 계산기<span class="pill">샘플 미리보기</span></div>
+    <div class="hours">상담 평일 09:00~18:00 · <a href="tel:01029669719">010-2966-9719</a></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="마이프린터 30초 맞춤 렌탈료 계산기">
+      <img src="/assets/logo.jpg" alt="마이프린터" width="73" height="40">
+      <span class="divider" aria-hidden="true"></span>
+      <span class="tool">30초 맞춤 렌탈료 계산기</span>
+    </a>
+    <nav class="nav" aria-label="페이지 메뉴">
+      <a href="#calc">계산기</a>
+      <a href="#rates">적용 기종·요금</a>
+      <a href="#basis">계산 기준</a>
+    </nav>
+    <a class="header-cta" href="https://pf.kakao.com/_JBNxaj/chat" target="_blank" rel="noopener">
+      <svg width="16" height="16" aria-hidden="true"><use href="#ic-kakao"/></svg>카톡 무료 견적
+    </a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">마이프린터 복합기 렌탈 · 30초 맞춤 계산기</span>
+      <h1>우리 사무실 복합기,<br><span class="hl">30초면</span> 월 렌탈료가 나와요</h1>
+      <p class="hero-sub">업종 · 인원 · 월 출력량 · A3 여부만 고르면 맞는 기종과 월 렌탈료를 바로 계산해 드립니다. 기본값이 미리 채워져 있어, 바꿀 항목만 누르면 돼요.</p>
+      <ul class="hero-chips">
+        <li>보증금 0원</li>
+        <li>설치비 0원</li>
+        <li>방문 A/S 출장비 0원</li>
+        <li>정품 소모품 무상 (용지 제외)</li>
+      </ul>
+    </div>
+    <ol class="hero-steps" aria-label="계산 순서">
+      <li><b>1</b><span><strong>업종</strong>선택</span></li>
+      <li><b>2</b><span><strong>직원 수 · 출력량</strong>조정</span></li>
+      <li><b>3</b><span><strong>A3 출력</strong>여부</span></li>
+      <li><b>4</b><span><strong>PC·노트북</strong>추가 여부</span></li>
+      <li class="go">→ 결과 카드에서 추천 기종과 월 렌탈료 확인</li>
+    </ol>
+  </div>
+</section>
+
+<main id="calc" class="calc">
+  <div class="wrap calc-grid">
+
+    <!-- 왼쪽: 4단계 선택 -->
+    <div class="steps">
+
+      <!-- ① 업종 -->
+      <section class="panel" aria-labelledby="h-step1">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2 id="h-step1">업종을 골라 주세요</h2>
+          <span class="hint">업종에 맞는 출력량·기종을 추천해 드려요</span>
+        </div>
+        <div class="grid-3" id="industryGrid" role="group" aria-label="업종 선택"></div>
+      </section>
+
+      <!-- ② 직원 수 · 출력량 -->
+      <section class="panel" aria-labelledby="h-step2">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2 id="h-step2">직원 수와 월 예상 출력량</h2>
+          <span class="hint">직원 수를 고르면 권장 출력량이 자동으로 채워져요</span>
+        </div>
+        <div class="seg" id="staffSeg" role="group" aria-label="직원 수 선택"></div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span class="slider-name"><span class="dot bw"></span>월 흑백 출력</span>
+            <span class="slider-val"><b id="bwVal">100</b><small>매 / 월</small></span>
+          </div>
+          <input type="range" id="bwRange" min="0" max="5000" step="50" value="100" aria-label="월 흑백 출력량">
+          <div class="slider-ticks"><span>0</span><span>1,000</span><span>2,500</span><span>5,000매</span></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span class="slider-name"><span class="dot color"></span>월 컬러 출력</span>
+            <span class="slider-val"><b id="colorVal">10</b><small>매 / 월</small></span>
+          </div>
+          <input type="range" id="colorRange" class="color-range" min="0" max="1000" step="10" value="10" aria-label="월 컬러 출력량">
+          <div class="slider-ticks"><span>0</span><span>200</span><span>500</span><span>1,000매</span></div>
+        </div>
+
+        <div class="preset-note">
+          <span id="presetNote">일반 사무실 · 1인 기준 권장 출력량이에요. 실제와 다르면 슬라이더로 조정하세요.</span>
+          <button type="button" class="link-btn" id="resetPreset">추천 출력량으로 되돌리기</button>
+        </div>
+      </section>
+
+      <!-- ③ A3 -->
+      <section class="panel" aria-labelledby="h-step3">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h2 id="h-step3">A3 출력이 필요한가요?</h2>
+          <span class="hint">시험지 · 도면 · 시안 · 포스터</span>
+        </div>
+        <div class="grid-2" id="a3Grid" role="group" aria-label="A3 출력 필요 여부"></div>
+      </section>
+
+      <!-- ④ PC·노트북 -->
+      <section class="panel" aria-labelledby="h-step4">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <h2 id="h-step4">PC·노트북도 함께 렌탈할까요?</h2>
+          <span class="hint">복합기와 같은 날 원스톱 설치</span>
+        </div>
+        <div class="grid-2" id="pcToggle" role="group" aria-label="PC·노트북 동시 렌탈 여부"></div>
+
+        <div class="pc-box" id="pcBox" hidden>
+          <div class="pc-grid" id="pcGrid" role="group" aria-label="PC·노트북 기종 선택"></div>
+          <div class="pc-foot">
+            <div class="qty">
+              <span>수량</span>
+              <button type="button" id="qtyMinus" aria-label="수량 줄이기">−</button>
+              <output id="qtyOut" for="qtyMinus qtyPlus">1</output>
+              <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
+              <span>대</span>
+            </div>
+            <span class="pc-note">최소 2년 약정 · 3년 약정 시 월 5,000원 할인 반영</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 결과 카드 -->
+    <aside class="result-col">
+      <div class="result" id="result" aria-live="polite"></div>
+    </aside>
+  </div>
+</main>
+
+<!-- 적용 기종·요금표 -->
+<section class="section" id="rates">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">적용 기종 · 월 렌탈료</span>
+      <h2>계산기에 쓰이는 실제 취급 기종과 요금</h2>
+      <p>2026-12-28 마이프린터(hprinter.co.kr) 렌탈상품 기준 · 모든 금액 VAT 별도 · 복합기 기본 3년 약정(엡손 L6191은 5년 약정 기본)</p>
+    </div>
+    <div class="table-wrap" id="rateTable"></div>
+    <div class="rates-mobile" id="rateCards"></div>
+    <p class="table-cap">표의 기종 이름을 누르면 마이프린터 본몰의 상품 상세 페이지로 이동합니다. 그 밖에 HP 8210·HP 9010·HP 7740 A3·엡손 579R·A1·A0 플로터(HP 디자인젯 T250·T520 등)도 상담에서 안내해 드립니다.</p>
+  </div>
+</section>
+
+<!-- 계산 기준 -->
+<section class="section" id="basis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">계산 기준</span>
+      <h2>이 금액은 이렇게 계산했어요</h2>
+      <p>모든 금액은 마이프린터(hprinter.co.kr) 렌탈상품에 등록된 2026-12-28 기준 월 렌탈료이며, VAT 별도 금액입니다.</p>
+    </div>
+    <div class="basis-grid">
+      <div class="basis-card">
+        <h3><span>1</span>VAT 별도 · 포함 병기</h3>
+        <p>표시한 월 렌탈료는 부가세(VAT) 별도 금액입니다. VAT 포함가는 별도 금액 × 1.1로 계산해 함께 표기합니다. 세금계산서 발행이 가능하며 렌탈료는 사업 경비로 처리할 수 있습니다.</p>
+      </div>
+      <div class="basis-card">
+        <h3><span>2</span>약정 · 옵션</h3>
+        <ul>
+          <li>복합기는 3년 약정이 기본이고, 2년 약정은 월 20,000원이 추가됩니다. 엡손 L6191은 5년 약정이 기본입니다.</li>
+          <li>단기 렌탈은 최소 6개월부터 가능하며 설치비·출장비·회수비가 무료입니다.</li>
+          <li>PC·노트북 4종은 최소 2년 약정이고, 위 금액은 3년 약정 시 월 5,000원 할인이 반영된 금액입니다. PC 2종은 모니터 추가 시 월 10,000원이 추가됩니다.</li>
+          <li>팩스 옵션은 월 10,000원이 추가됩니다.</li>
+        </ul>
+      </div>
+      <div class="basis-card">
+        <h3><span>3</span>기본매수와 초과 인쇄</h3>
+        <ul>
+          <li>기본매수는 기종별 표기(흑백 100~1,000매 · 컬러 100매, A4 무한잉크 기종은 월 100~500매)를 쓰고, 초과분은 <b>흑백 장당 10원 · 컬러 장당 100원</b>으로 계산했습니다.</li>
+          <li>흑백·컬러가 합산된 기본매수(A4 무한잉크 3종)는 컬러 출력부터 기본매수에 포함해 초과분을 계산했습니다.</li>
+          <li>추천은 “월 렌탈료 + 예상 초과 인쇄비”가 가장 낮은 기종을 우선하고, 금액이 비슷하면 업종별로 많이 쓰는 기종을 고릅니다.</li>
+        </ul>
+      </div>
+      <div class="basis-card">
+        <h3><span>4</span>월 예상 출력량 프리셋</h3>
+        <ul>
+          <li>직원 수를 고르면 업종별 1인당 권장 출력량으로 슬라이더가 자동 설정됩니다: 일반 사무실 100매·10매 / 학원·교습소 300매·20매 / 병원·의원 200매·40매 / 부동산 150매·40매 / 설계·건축·인테리어 150매·50매 / 매장·1인 사업자 100매·20매 (흑백·컬러).</li>
+          <li>직원 수 구간은 1인 / 2~3명 / 4~9명 / 10명 이상이며, 자동 출력량은 각 구간의 1인·3인·6인·12인 기준입니다.</li>
+          <li>실제 출력량·설치 환경에 따라 기종과 기본매수는 무료 상담에서 조정합니다. 이 계산기는 예상 금액을 알려 드리는 참고 도구입니다.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="basis-foot">보증금 0원(무보증) · 설치비 0원 · 방문 A/S 출장비 0원 · 정품 토너·잉크·드럼 등 소모품 무상 지원(용지 제외) · 전국 렌탈 및 전국 지점 방문 수리(평일 09:00~18:00, 낮 12시 이전 접수 시 당일 방문). 업력 14년 차 · 전담 엔지니어 5명 보유. 상담 010-2966-9719. 이 페이지는 샘플 미리보기용이며, 실제 게시 전 최신 요금을 한 번 더 확인해 주세요.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>마이프린터</b> · 대표 이지훈 · 사업자등록번호 135-24-94547 · 상담 <a href="tel:01029669719">010-2966-9719</a> · 평일 09:00~18:00</div>
+    <div>30초 맞춤 렌탈료 계산기 — 샘플 미리보기 (계산 금액은 VAT 별도 기준 예상 금액)</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   30초 맞춤 렌탈료 계산기 — 데이터와 계산 로직
+   금액 출처: 마이프린터(hprinter.co.kr) 렌탈상품 라이브 목록(2026-12-28 확인) +
+              hprinter-products.md / subdomain build.py(regions_data.py) 문서 기준
+   ───────────────────────────────────────────────────────────── */
+const RATES = { overBw: 10, overColor: 100, vat: 0.1 };
+const CONTACT = { kakao:'https://pf.kakao.com/_JBNxaj/chat', tel:'01029669719', telText:'010-2966-9719' };
+
+/* 업종: 1인당 권장 월 출력량(흑백/컬러), A3 기본값, 추천 기종 우선순위, 팁 */
+const INDUSTRIES = [
+  { id:'office', name:'일반 사무실', icon:'ic-office', bw:100, color:10, a3:false,
+    pref:['kyocera-5526','canon-c3222','hp-8710','canon-gx7192'],
+    tip:'계약서·보고서 등 A4 문서가 중심이면 A4 복합기로 충분해요. 4인 이상이면 흑백 1,000매가 포함된 A3 복합기도 실속 있습니다.' },
+  { id:'academy', name:'학원·교습소', icon:'ic-academy', bw:300, color:20, a3:false,
+    pref:['kyocera-5521','sindoh-d450','canon-c3226','sindoh-n501'],
+    tip:'반별 시험지·학부모 안내문이 많아 A3 양면 출력이 필요하면 ③번에서 A3 필요를 선택하세요. 학원·교습소는 교세라 5521·신도리코 D450 같은 A3 컬러 복합기를 많이 씁니다.' },
+  { id:'clinic', name:'병원·의원', icon:'ic-clinic', bw:200, color:40, a3:false,
+    pref:['rico-c2000','canon-c3222','kyocera-5526'],
+    tip:'처방전·진료 서류처럼 멈추면 안 되는 출력이 많아 저소음 A3 컬러 복합기인 리코 IM C2000·캐논 iR C3222를 많이 찾습니다.' },
+  { id:'realty', name:'부동산', icon:'ic-realty', bw:150, color:40, a3:false,
+    pref:['canon-c3222','hp-8710','canon-gx7192'],
+    tip:'계약서·매물 전단처럼 컬러 출력이 잦아요. A3 매물 도면이 필요하면 ③번에서 A3 필요를 선택하세요.' },
+  { id:'design', name:'설계·건축·인테리어', icon:'ic-design', bw:150, color:50, a3:true,
+    pref:['canon-c3226','canon-c3822','sindoh-d450','kyocera-5521'],
+    tip:'A3 도면·컬러 시안이 많아 A3 필요가 기본으로 선택돼요. A1·A0 대형 도면은 플로터 판매·렌탈로 별도 상담해 주세요.' },
+  { id:'store', name:'매장·1인 사업자', icon:'ic-store', bw:100, color:20, a3:false,
+    pref:['epson-l6191','hp-8710','canon-mono'],
+    tip:'월 100~300매 소량이면 월 25,000원 엡손 L6191 A4 컬러 무한잉크 복합기(5년 약정)나 월 20,000원 캐논 흑백 소형 프린터로 충분해요.' }
+];
+
+/* 직원 수 구간 (rep = 자동 출력량 계산에 쓰는 대표 인원) */
+const STAFF = [
+  { id:'1',   label:'1인',      rep:1 },
+  { id:'2-3', label:'2~3명',    rep:3 },
+  { id:'4-9', label:'4~9명',    rep:6 },
+  { id:'10+', label:'10명 이상', rep:12 }
+];
+
+/* 실제 취급 기종 (마이프린터 · 2026-12-28 렌탈상품 기준 · VAT 별도)
+   basic.kind: split = 흑백/컬러 별도 기본매수, total = 합산 기본매수, mono = 흑백 전용 */
+const MODELS = [
+  { id:'canon-mono', name:'캐논 흑백 레이저 소형 프린터', short:'캐논 흑백 소형', tag:'소량 입문 · 흑백 레이저', price:20000,
+    a3:false, color:false, basic:{kind:'mono', bw:100}, basicLabel:'흑백 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-%ED%9D%91%EB%B0%B1-%EB%A0%88%EC%9D%B4%EC%A0%80-%EC%86%8C%ED%98%95-%ED%94%84%EB%A6%B0%ED%84%B0-%EC%9B%94-100%EB%A7%A4-%EC%86%8C%EB%9F%89-%EB%A0%8C%ED%83%88/2245/' },
+  { id:'epson-l6191', name:'엡손 L6191 A4 컬러 무한잉크 복합기', short:'엡손 L6191', tag:'소량 입문 · A4 컬러 무한잉크', price:25000,
+    a3:false, color:true, basic:{kind:'total', total:100}, basicLabel:'월 100매 (흑백·컬러 합산)', contract:'5년 약정 기본',
+    link:'https://hprinter.co.kr/product/%EC%97%A1%EC%86%90-l6191-a4-%EC%BB%AC%EB%9F%AC-%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC-%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%9B%94-100%EB%A7%A4-%EB%A0%8C%ED%83%88-%C2%B7-5%EB%85%84-%EC%95%BD%EC%A0%95/2246/' },
+  { id:'hp-8710', name:'HP 오피스젯 8710', short:'HP 오피스젯 8710', tag:'A4 컬러 무한잉크', price:30000,
+    a3:false, color:true, basic:{kind:'total', total:500}, basicLabel:'월 500매 (흑백·컬러 합산)', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC%ED%94%84%EB%A6%B0%ED%84%B0%EC%9E%84%EB%8C%80-hp-%EC%BB%AC%EB%9F%AC%EB%B3%B5%ED%95%A9%EA%B8%B0%EB%A0%8C%ED%83%88-8710-%EC%82%AC%EB%AC%B4%EC%8B%A4-%EC%82%AC%EB%AC%B4%EC%9A%A9-%EB%B3%B5%EC%82%AC-%ED%8C%A9%EC%8A%A4-%EC%8A%A4%EC%BA%94/78/' },
+  { id:'canon-gx7192', name:'캐논 GX7192', short:'캐논 GX7192', tag:'A4 컬러 무한잉크', price:35000,
+    a3:false, color:true, basic:{kind:'total', total:500}, basicLabel:'월 500매 (흑백·컬러 합산)', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-gx7192-a4%EB%B3%B5%ED%95%A9%EA%B8%B0-%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC/914/' },
+  { id:'kyocera-5526', name:'교세라 5526', short:'교세라 5526', tag:'A4 컬러 레이저', price:40000,
+    a3:false, color:true, basic:{kind:'split', bw:100, color:100}, basicLabel:'흑백 100매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EA%B5%90%EC%84%B8%EB%9D%BC-5526-a4-%EB%B3%B5%ED%95%A9%EA%B8%B0%EB%A0%8C%ED%83%88-%EB%B3%B5%EC%82%AC%EA%B8%B0-%EC%BB%AC%EB%9F%AC-3%EB%85%84%EC%95%BD%EC%A0%95/1067/' },
+  { id:'canon-mf237', name:'캐논 MF237', short:'캐논 MF237', tag:'A4 흑백 레이저', price:40000,
+    a3:false, color:false, basic:{kind:'mono', bw:500}, basicLabel:'흑백 500매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-mf-237-%ED%9D%91%EB%B0%B1%EB%B3%B5%ED%95%A9%EA%B8%B0-a4%EC%A0%84%EC%9A%A9-%EB%A0%8C%ED%83%88/81/' },
+  { id:'kyocera-5521', name:'교세라 5521', short:'교세라 5521', tag:'가성비 A3 컬러', price:50000,
+    a3:true, color:true, basic:{kind:'split', bw:500, color:100}, basicLabel:'흑백 500매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%B9%BC%EB%9D%BC-%EB%B3%B5%ED%95%A9%EA%B8%B0-%EB%B3%B5%EC%82%AC%EA%B8%B0-%EB%A0%8C%ED%83%88-%EA%B5%90%EC%84%B8%EB%9D%BC-5521/793/' },
+  { id:'rico-c2000', name:'리코 IM C2000', short:'리코 IM C2000', tag:'저소음 A3 컬러', price:70000,
+    a3:true, color:true, basic:{kind:'split', bw:1000, color:100}, basicLabel:'흑백 1,000매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EB%A6%AC%EC%BD%94-c2000-%EC%BB%AC%EB%9F%AC-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88/910/' },
+  { id:'canon-c3222', name:'캐논 iR C3222', short:'캐논 iR C3222', tag:'표준 사무용 A3 컬러', price:80000,
+    a3:true, color:true, basic:{kind:'split', bw:1000, color:100}, basicLabel:'흑백 1,000매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3222-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/596/' },
+  { id:'sindoh-n501', name:'신도리코 N501', short:'신도리코 N501', tag:'실속형 A3 흑백', price:80000,
+    a3:true, color:false, basic:{kind:'mono', bw:1000}, basicLabel:'흑백 1,000매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%8B%A0%EB%8F%84%EB%A6%AC%EC%BD%94-n501-%ED%9D%91%EB%B0%B1-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88/800/' },
+  { id:'canon-c3226', name:'캐논 iR C3226', short:'캐논 iR C3226', tag:'고속 A3 컬러', price:90000,
+    a3:true, color:true, basic:{kind:'split', bw:1000, color:100}, basicLabel:'흑백 1,000매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3226-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/595/' },
+  { id:'canon-c3822', name:'캐논 iR C3822', short:'캐논 iR C3822', tag:'디자인 오피스 A3 컬러', price:100000,
+    a3:true, color:true, basic:{kind:'split', bw:1000, color:100}, basicLabel:'흑백 1,000매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3822-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/594/' },
+  { id:'sindoh-d450', name:'신도리코 D450 / 미놀타 C025', short:'신도리코 D450', tag:'대량 출력 A3 컬러', price:100000,
+    a3:true, color:true, basic:{kind:'split', bw:1000, color:100}, basicLabel:'흑백 1,000매 · 컬러 100매', contract:'3년 약정',
+    link:'https://hprinter.co.kr/product/%EC%8B%A0%EB%8F%84%EB%A6%AC%EC%BD%94-d450-%EC%BB%AC%EB%9F%AC-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/799/' }
+];
+
+/* PC·노트북 4종 — 3년 약정 시 월 5,000원 할인 반영 (최소 2년 약정) */
+const PCS = [
+  { id:'pc-basic', name:'PC 가성비', spec:'i5 · 8~16GB · SSD 256GB', y3:29000, y2:34000, extra:'모니터 추가 +10,000원',
+    link:'https://hprinter.co.kr/product/%EB%A0%8C%ED%83%88-%EC%82%AC%EB%AC%B4%EC%9A%A9-%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91-pc-%EA%B0%80%EC%84%B1%EB%B9%84-i5-816gb-ssd-256gb/2241/' },
+  { id:'pc-high', name:'PC 고급', spec:'울트라5·i7 · 16~32GB · SSD 512GB', y3:49000, y2:54000, extra:'모니터 추가 +10,000원',
+    link:'https://hprinter.co.kr/product/%EB%A0%8C%ED%83%88-%EA%B3%A0%EC%84%B1%EB%8A%A5-%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91-pc-%EA%B3%A0%EA%B8%89-%EC%9A%B8%ED%8A%B8%EB%9D%BC5%C2%B7i7-1632gb-ssd-512gb/2242/' },
+  { id:'nb-basic', name:'노트북 가성비', spec:'15인치 · i5 · 8~16GB · SSD 256~512GB', y3:35000, y2:40000, extra:'',
+    link:'https://hprinter.co.kr/product/%EB%A0%8C%ED%83%88-%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4-%EB%85%B8%ED%8A%B8%EB%B6%81-15%EC%9D%B8%EC%B9%98-%EA%B0%80%EC%84%B1%EB%B9%84-i5-816gb-ssd-256512gb/2243/' },
+  { id:'nb-high', name:'노트북 고급', spec:'14~15인치 · 16GB · SSD 512GB', y3:55000, y2:60000, extra:'',
+    link:'https://hprinter.co.kr/product/%EB%A0%8C%ED%83%88-%EC%B4%88%EA%B2%BD%EB%9F%89-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%85%B8%ED%8A%B8%EB%B6%81-%EA%B3%A0%EA%B8%89-1415%EC%9D%B8%EC%B9%98-16gb-ssd-512gb/2244/' }
+];
+
+/* ── 적용 기종·요금표 데이터 (마이프린터 2026-12-28 렌탈상품 기준 · VAT 별도) ── */
+const RATE_GROUPS = [
+  { title:'A4 복합기 · 프린터', rows:[
+    { sub:'소량 입문 · 흑백', name:'캐논 흑백 레이저 소형 프린터', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-%ED%9D%91%EB%B0%B1-%EB%A0%88%EC%9D%B4%EC%A0%80-%EC%86%8C%ED%98%95-%ED%94%84%EB%A6%B0%ED%84%B0-%EC%9B%94-100%EB%A7%A4-%EC%86%8C%EB%9F%89-%EB%A0%8C%ED%83%88/2245/', basic:'흑백 100매', price:'20,000원', contract:'3년' },
+    { sub:'소량 입문 · A4 컬러 무한잉크', name:'엡손 L6191 A4 컬러 무한잉크 복합기', link:'https://hprinter.co.kr/product/%EC%97%A1%EC%86%90-l6191-a4-%EC%BB%AC%EB%9F%AC-%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC-%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%9B%94-100%EB%A7%A4-%EB%A0%8C%ED%83%88-%C2%B7-5%EB%85%84-%EC%95%BD%EC%A0%95/2246/', basic:'월 100매 (흑백·컬러 합산)', price:'25,000원', contract:'5년 (기본)' },
+    { sub:'A4 컬러 무한잉크', name:'HP 오피스젯 8710', link:'https://hprinter.co.kr/product/%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC%ED%94%84%EB%A6%B0%ED%84%B0%EC%9E%84%EB%8C%80-hp-%EC%BB%AC%EB%9F%AC%EB%B3%B5%ED%95%A9%EA%B8%B0%EB%A0%8C%ED%83%88-8710-%EC%82%AC%EB%AC%B4%EC%8B%A4-%EC%82%AC%EB%AC%B4%EC%9A%A9-%EB%B3%B5%EC%82%AC-%ED%8C%A9%EC%8A%A4-%EC%8A%A4%EC%BA%94/78/', basic:'월 500매 (흑백·컬러 합산)', price:'30,000원', contract:'3년' },
+    { sub:'A4 컬러 무한잉크', name:'캐논 GX7192', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-gx7192-a4%EB%B3%B5%ED%95%A9%EA%B8%B0-%EB%AC%B4%ED%95%9C%EC%9E%89%ED%81%AC/914/', basic:'월 500매 (흑백·컬러 합산)', price:'35,000원', contract:'3년' },
+    { sub:'A4 컬러 레이저', name:'교세라 5526', link:'https://hprinter.co.kr/product/%EA%B5%90%EC%84%B8%EB%9D%BC-5526-a4-%EB%B3%B5%ED%95%A9%EA%B8%B0%EB%A0%8C%ED%83%88-%EB%B3%B5%EC%82%AC%EA%B8%B0-%EC%BB%AC%EB%9F%AC-3%EB%85%84%EC%95%BD%EC%A0%95/1067/', basic:'흑백 100매 · 컬러 100매', price:'40,000원', contract:'3년' },
+    { sub:'A4 흑백 레이저', name:'캐논 MF237', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-mf-237-%ED%9D%91%EB%B0%B1%EB%B3%B5%ED%95%A9%EA%B8%B0-a4%EC%A0%84%EC%9A%A9-%EB%A0%8C%ED%83%88/81/', basic:'흑백 500매', price:'40,000원', contract:'3년' }
+  ]},
+  { title:'A3 복합기 (A3 컬러 · A3 흑백)', rows:[
+    { sub:'가성비 A3 컬러', name:'교세라 5521', link:'https://hprinter.co.kr/product/%EC%B9%BC%EB%9D%BC-%EB%B3%B5%ED%95%A9%EA%B8%B0-%EB%B3%B5%EC%82%AC%EA%B8%B0-%EB%A0%8C%ED%83%88-%EA%B5%90%EC%84%B8%EB%9D%BC-5521/793/', basic:'흑백 500매 · 컬러 100매', price:'50,000원', contract:'3년' },
+    { sub:'저소음 A3 컬러', name:'리코 IM C2000', link:'https://hprinter.co.kr/product/%EB%A6%AC%EC%BD%94-c2000-%EC%BB%AC%EB%9F%AC-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88/910/', basic:'흑백 1,000매 · 컬러 100매', price:'70,000원', contract:'3년' },
+    { sub:'표준 사무용 A3 컬러', name:'캐논 iR C3222', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3222-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/596/', basic:'흑백 1,000매 · 컬러 100매', price:'80,000원', contract:'3년' },
+    { sub:'실속형 A3 흑백', name:'신도리코 N501', link:'https://hprinter.co.kr/product/%EC%8B%A0%EB%8F%84%EB%A6%AC%EC%BD%94-n501-%ED%9D%91%EB%B0%B1-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88/800/', basic:'흑백 1,000매', price:'80,000원', contract:'3년' },
+    { sub:'고속 A3 컬러', name:'캐논 iR C3226', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3226-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/595/', basic:'흑백 1,000매 · 컬러 100매', price:'90,000원', contract:'3년' },
+    { sub:'디자인 오피스 A3 컬러', name:'캐논 iR C3822', link:'https://hprinter.co.kr/product/%EC%BA%90%EB%85%BC-ir-c3822-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/594/', basic:'흑백 1,000매 · 컬러 100매', price:'100,000원', contract:'3년' },
+    { sub:'대량 출력 A3 컬러', name:'신도리코 D450 / 미놀타 C025', link:'https://hprinter.co.kr/product/%EC%8B%A0%EB%8F%84%EB%A6%AC%EC%BD%94-d450-%EC%BB%AC%EB%9F%AC-%EB%A0%88%EC%9D%B4%EC%A0%80%EB%B3%B5%ED%95%A9%EA%B8%B0-%EC%83%88%EC%83%81%ED%92%88-%EA%B8%B0%EB%B3%B8%EB%A7%A4%EC%88%98%ED%9D%91%EB%B0%B1-1000%EB%A7%A4-%EC%BB%AC%EB%9F%AC-100%EB%A7%A4/799/', basic:'흑백 1,000매 · 컬러 100매', price:'100,000원', contract:'3년' }
+  ]},
+  { title:'PC · 노트북 4종 (3년 약정 기준 · 최소 2년 약정)', rows:[
+    { sub:'사무용 데스크탑', name:'PC 가성비', spec:'i5 · 8~16GB · SSD 256GB', link:PCS[0].link, basic:'— (모니터 추가 +10,000원)', price:'29,000원', priceSub:'2년 34,000원', contract:'3년 (2년 가능)' },
+    { sub:'사무용 데스크탑', name:'PC 고급', spec:'울트라5·i7 · 16~32GB · SSD 512GB', link:PCS[1].link, basic:'— (모니터 추가 +10,000원)', price:'49,000원', priceSub:'2년 54,000원', contract:'3년 (2년 가능)' },
+    { sub:'노트북', name:'노트북 가성비', spec:'15인치 · i5 · 8~16GB · SSD 256~512GB', link:PCS[2].link, basic:'—', price:'35,000원', priceSub:'2년 40,000원', contract:'3년 (2년 가능)' },
+    { sub:'노트북', name:'노트북 고급', spec:'14~15인치 · 16GB · SSD 512GB', link:PCS[3].link, basic:'—', price:'55,000원', priceSub:'2년 60,000원', contract:'3년 (2년 가능)' }
+  ]}
+];
+
+function buildRates() {
+  const table = `<table class="rate">
+    <thead><tr><th scope="col">구분</th><th scope="col">기종</th><th scope="col">기본 포함 매수 (월)</th><th scope="col">월 렌탈료 (VAT 별도)</th><th scope="col">약정</th></tr></thead>
+    <tbody>${RATE_GROUPS.map(g => `<tr class="grp"><td colspan="5">${g.title}</td></tr>` + g.rows.map(r => `<tr>
+      <td class="p">${r.sub}</td>
+      <td class="name"><a href="${r.link}" target="_blank" rel="noopener">${r.name}</a>${r.spec ? ` <span class="rate-note">${r.spec}</span>` : ''}</td>
+      <td class="p">${r.basic}</td>
+      <td class="price">${r.price}${r.priceSub ? ` <s class="rate-s">${r.priceSub}</s>` : ''}</td>
+      <td class="p">${r.contract}</td>
+    </tr>`).join('')).join('')}</tbody>
+  </table>`;
+  $('#rateTable').innerHTML = table;
+  $('#rateCards').innerHTML = RATE_GROUPS.map(g => `<div class="rc-title">${g.title}</div>` + g.rows.map(r => `
+    <div class="rc-card">
+      <div class="rc-top"><span class="rc-name"><a href="${r.link}" target="_blank" rel="noopener">${r.name}</a></span><span class="rc-price">${r.price}</span></div>
+      <div class="rc-sub">${r.sub}${r.spec ? ' · ' + r.spec : ''}</div>
+      <div class="rc-line"><span>기본 포함 매수 ${r.basic}</span><span>약정 ${r.contract}</span>${r.priceSub ? `<span><s>2년 약정 ${r.priceSub.replace('2년 ', '')}</s></span>` : ''}</div>
+    </div>`).join('')).join('');
+}
+
+/* ── 상태 ── */
+const state = {
+  industry: 'office',
+  staff: '1',
+  bw: 100,
+  color: 10,
+  a3: false,
+  a3Touched: false,
+  pc: false,
+  pcType: 'pc-basic',
+  pcQty: 1
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const fmt = n => Number(n).toLocaleString('ko-KR');
+const round10 = n => Math.round(n / 10) * 10;
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const ind = () => INDUSTRIES.find(i => i.id === state.industry);
+const staffObj = () => STAFF.find(s => s.id === state.staff);
+const pcObj = () => PCS.find(p => p.id === state.pcType);
+const modelById = id => MODELS.find(m => m.id === id);
+
+/* ── 초과 인쇄 계산 ── */
+function estimate(model, bw, color) {
+  const b = model.basic;
+  let overBw = 0, overColor = 0;
+  if (b.kind === 'split') {
+    overBw = Math.max(0, bw - b.bw);
+    overColor = Math.max(0, color - b.color);
+  } else if (b.kind === 'total') {
+    // 합산 기본매수: 컬러 출력부터 기본매수에 포함시키고 남은 매수를 흑백에 적용
+    const inclColor = Math.min(color, b.total);
+    const inclBw = b.total - inclColor;
+    overColor = color - inclColor;
+    overBw = Math.max(0, bw - inclBw);
+  } else { // mono
+    overBw = Math.max(0, bw - b.bw);
+  }
+  const overPages = overBw + overColor;
+  const overCost = overBw * RATES.overBw + overColor * RATES.overColor;
+  return { overBw, overColor, overPages, overCost };
+}
+
+/* ── 추천 계산 ── */
+function recommend() {
+  const industry = ind();
+  const bw = state.bw, color = state.color;
+  const pool = MODELS.filter(m => {
+    if (state.a3 && !m.a3) return false;
+    if (!state.a3 && m.a3) return false;
+    if (color > 0 && !m.color) return false; // 컬러 출력이 있으면 흑백 전용 기종 제외
+    return true;
+  });
+
+  const pref = industry.pref || [];
+  const prefIdx = id => { const i = pref.indexOf(id); return i === -1 ? 99 : i; };
+
+  const scored = pool.map(m => {
+    const e = estimate(m, bw, color);
+    return { model: m, ...e, rental: m.price, total: m.price + e.overCost };
+  });
+
+  scored.sort((a, b) => {
+    const d = a.total - b.total;
+    if (Math.abs(d) >= 2500) return d;           // 금액 차이가 확실하면 금액 우선
+    const pa = prefIdx(a.model.id), pb = prefIdx(b.model.id);
+    if (pa !== pb) return pa - pb;               // 금액이 비슷하면 업종 선호 기종 우선
+    if (d !== 0) return d;
+    return a.model.price - b.model.price;
+  });
+
+  const primary = scored[0];
+  // 대안: 1순위와 다른 기종 중 예상 총액이 가장 낮은 것 (같은 기본매수·같은 가격대 기종은 건너뜀)
+  let alt = scored.find(s => s.model.id !== primary.model.id) || null;
+
+  return { primary, alt, scored };
+}
+
+/* ── 렌더: 왼쪽 선택 UI ── */
+function buildControls() {
+  // 업종 타일
+  $('#industryGrid').innerHTML = INDUSTRIES.map(i => `
+    <button type="button" class="tile" data-industry="${i.id}" aria-pressed="false">
+      <span class="tick"><svg><use href="#ic-check"/></svg></span>
+      <svg aria-hidden="true"><use href="#${i.icon}"/></svg>
+      <span>${i.name}</span>
+    </button>`).join('');
+  // 직원 수
+  $('#staffSeg').innerHTML = STAFF.map(s => `<button type="button" data-staff="${s.id}">${s.label}</button>`).join('');
+  // A3
+  $('#a3Grid').innerHTML = `
+    <button type="button" class="tile" data-a3="false" aria-pressed="false">
+      <span class="tick"><svg><use href="#ic-check"/></svg></span>
+      <svg aria-hidden="true"><use href="#ic-a4"/></svg>
+      <span>A4만</span><small>계약서 · 보고서 · 일반 서류</small>
+    </button>
+    <button type="button" class="tile" data-a3="true" aria-pressed="false">
+      <span class="tick"><svg><use href="#ic-check"/></svg></span>
+      <svg aria-hidden="true"><use href="#ic-a3"/></svg>
+      <span>A3 필요</span><small>시험지 · 도면 · 시안 · 포스터</small>
+    </button>`;
+  // PC 토글
+  $('#pcToggle').innerHTML = `
+    <button type="button" class="tile" data-pc="false" aria-pressed="false">
+      <span class="tick"><svg><use href="#ic-check"/></svg></span>
+      <svg aria-hidden="true"><use href="#ic-printer"/></svg>
+      <span>복합기만</span><small>복합기 렌탈만 진행</small>
+    </button>
+    <button type="button" class="tile" data-pc="true" aria-pressed="false">
+      <span class="tick"><svg><use href="#ic-check"/></svg></span>
+      <svg aria-hidden="true"><use href="#ic-pc"/></svg>
+      <span>+ PC·노트북 추가</span><small>3년 약정 시 월 5,000원 할인</small>
+    </button>`;
+  // PC 옵션
+  $('#pcGrid').innerHTML = PCS.map(p => `
+    <button type="button" class="pc-opt" data-pc-type="${p.id}" aria-pressed="false">
+      <span class="pc-name">${p.name}</span>
+      <span class="pc-spec">${p.spec}</span>
+      <span class="pc-price"><b>${fmt(p.y3)}원</b><em>/ 월 · 3년 약정</em></span>
+      <span class="pc-y2">2년 약정 시 ${fmt(p.y2)}원</span>
+      ${p.extra ? `<span class="pc-extra">${p.extra}</span>` : ''}
+    </button>`).join('');
+}
+
+function syncControls() {
+  document.querySelectorAll('[data-industry]').forEach(b => {
+    const on = b.dataset.industry === state.industry;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-staff]').forEach(b => {
+    const on = b.dataset.staff === state.staff;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-a3]').forEach(b => {
+    const on = (b.dataset.a3 === 'true') === state.a3;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-pc]').forEach(b => {
+    const on = (b.dataset.pc === 'true') === state.pc;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  const bwR = $('#bwRange'), cR = $('#colorRange');
+  bwR.value = state.bw; cR.value = state.color;
+  bwR.style.setProperty('--p', (state.bw / bwR.max * 100).toFixed(1) + '%');
+  cR.style.setProperty('--p', (state.color / cR.max * 100).toFixed(1) + '%');
+  $('#bwVal').textContent = fmt(state.bw);
+  $('#colorVal').textContent = fmt(state.color);
+
+  const s = staffObj();
+  $('#presetNote').textContent = `${ind().name} · ${s.label} 기준 권장 출력량이에요. 실제와 다르면 슬라이더로 조정하세요.`;
+
+  $('#pcBox').hidden = !state.pc;
+  document.querySelectorAll('[data-pc-type]').forEach(b => {
+    const on = b.dataset.pcType === state.pcType;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $('#qtyOut').textContent = state.pcQty;
+  $('#qtyMinus').disabled = state.pcQty <= 1;
+  $('#qtyPlus').disabled = state.pcQty >= 10;
+}
+
+/* ── 렌더: 결과 카드 ── */
+function renderResult() {
+  const { primary, alt } = recommend();
+  const m = primary.model;
+  const p = primary;
+  const pc = pcObj();
+  const pcAmount = state.pc ? pc.y3 * state.pcQty : 0;
+  const rental = p.rental + pcAmount;
+  const rentalVat = Math.round(rental * (1 + RATES.vat));
+  const grandTotal = rental + p.overCost;
+  const fitOk = p.overPages === 0;
+
+  const overText = fitOk
+    ? '없음 (기본매수 내)'
+    : `흑백 ${fmt(p.overBw)}매 · 컬러 ${fmt(p.overColor)}매 → 약 ${fmt(p.overCost)}원`;
+
+  let bdHtml = '';
+  if (state.pc) {
+    bdHtml = `<div class="bd">
+      <div class="bd-row"><span>복합기 · ${m.short} <small>${m.contract}</small></span><b>${fmt(m.price)}원</b></div>
+      <div class="bd-row"><span>PC·노트북 · ${pc.name} ×${state.pcQty} <small>3년 약정</small></span><b>${fmt(pcAmount)}원</b></div>
+      <div class="bd-row sum"><span>합계 (VAT 별도)</span><b>${fmt(rental)}원</b></div>
+    </div>`;
+  }
+
+  let totalLine = '';
+  if (!fitOk) {
+    totalLine = `<div class="total-line"><span>초과 인쇄 포함 예상 월 부담</span><b>약 ${fmt(grandTotal)}원 <small style="font-weight:600;font-size:11.5px;color:#e6c88f">VAT 별도</small></b></div>`;
+  }
+
+  const altHtml = alt ? `
+    <div class="alt">
+      <span class="alt-k">함께 비교할 대안</span><br>
+      <b>${alt.model.name}</b> · ${alt.model.tag}<br>
+      월 <span class="a-price">${fmt(alt.model.price)}원</span> (VAT 별도 · ${alt.model.contract}) · 기본매수 ${alt.model.basicLabel}
+      · 예상 총액 ${fmt(alt.total)}원${alt.overCost ? ` (초과 약 ${fmt(alt.overCost)}원 포함)` : ' (기본매수 내)'}
+    </div>` : '';
+
+  const fitChip = fitOk
+    ? { cls:'ok', text:'기본매수 안에 딱 맞아요' }
+    : (p.overCost <= 1000
+        ? { cls:'ok', text:`기본매수에 거의 맞아요 (초과 ${fmt(p.overPages)}매)` }
+        : { cls:'warn', text:`기본매수 초과 예상 ${fmt(p.overPages)}매` });
+
+  $('#result').innerHTML = `
+    <div class="res-head">
+      <span class="res-rank">추천 1순위</span>
+      <span class="res-fit ${fitChip.cls}">${fitChip.text}</span>
+    </div>
+    <h3 class="rec-name">${m.name}</h3>
+    <div class="rec-tag">${m.tag} · ${m.a3 ? 'A3 출력 가능' : 'A4 전용'} · ${m.color ? '컬러 가능' : '흑백 전용'}</div>
+    <a class="rec-more" href="${m.link}" target="_blank" rel="noopener">상품 상세 보기 →</a>
+
+    <div class="price-block">
+      <div class="price-label">월 예상 렌탈료${state.pc ? ' (복합기 + PC·노트북)' : ''}</div>
+      <div class="price-big"><b>${fmt(rental)}</b><span>원</span></div>
+      <div class="price-vat">VAT 별도 · <b>${fmt(rentalVat)}원</b> (VAT 포함)</div>
+    </div>
+
+    ${bdHtml}
+    ${totalLine}
+
+    <ul class="res-meta">
+      <li><span>기본 포함 매수</span><b>${m.basicLabel}</b></li>
+      <li><span>약정</span><b>${m.contract}${state.pc ? ' · PC 3년' : ''}</b></li>
+      <li><span>예상 출력량</span><b>흑백 ${fmt(state.bw)}매 · 컬러 ${fmt(state.color)}매</b></li>
+      <li><span>초과 인쇄 예상</span><b class="${fitOk ? 'ok' : 'warn'}">${overText}</b></li>
+    </ul>
+
+    <div class="zero" aria-label="초기 비용">
+      <div><b>0원</b><span>보증금</span></div>
+      <div><b>0원</b><span>설치비</span></div>
+      <div><b>0원</b><span>출장 A/S</span></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-kakao" href="${CONTACT.kakao}" target="_blank" rel="noopener" id="kakaoCta">
+        <svg aria-hidden="true"><use href="#ic-kakao"/></svg>이 결과로 카톡 무료 견적 받기
+      </a>
+      <a class="btn btn-call" href="tel:${CONTACT.tel}">
+        <svg aria-hidden="true"><use href="#ic-phone"/></svg>전화 상담 ${CONTACT.telText}
+      </a>
+      <button type="button" class="btn btn-copy" id="copyBtn">계산 결과 복사하기</button>
+    </div>
+
+    ${altHtml}
+    <div class="tip"><b>${ind().name} 팁</b> · ${ind().tip}</div>
+    <p class="res-note">${!fitOk ? '예상 초과 인쇄가 있어요. 기본매수를 올리거나 한 단계 위 기종을 상담에서 함께 맞춰 드려요. ' : ''}표시 금액은 2026-12-28 마이프린터 렌탈상품 기준 예상 금액입니다. 기본매수를 넘긴 인쇄는 흑백 장당 10원·컬러 장당 100원으로 별도 정산되며, 2년 약정은 월 20,000원 추가·단기 렌탈은 6개월부터 가능합니다.</p>
+  `;
+
+  $('#copyBtn').addEventListener('click', copySummary);
+}
+
+/* ── 결과 복사 ── */
+function summaryText() {
+  const { primary } = recommend();
+  const m = primary.model;
+  const pc = pcObj();
+  const pcAmount = state.pc ? pc.y3 * state.pcQty : 0;
+  const rental = m.price + pcAmount;
+  const lines = [
+    '[마이프린터 30초 렌탈료 계산기]',
+    `· 업종/인원: ${ind().name} · ${staffObj().label}`,
+    `· 월 예상 출력: 흑백 ${fmt(state.bw)}매 · 컬러 ${fmt(state.color)}매 / ${state.a3 ? 'A3 필요' : 'A4만'}`,
+    `· 추천: ${m.name} (${m.tag} · ${m.contract} · 기본매수 ${m.basicLabel})`,
+    `· 월 예상 렌탈료: ${fmt(rental)}원 (VAT 별도) / ${fmt(Math.round(rental * 1.1))}원 (VAT 포함)`
+  ];
+  if (state.pc) lines.push(`   - 복합기 ${fmt(m.price)}원 + ${pc.name} ×${state.pcQty} ${fmt(pcAmount)}원 (3년 약정)`);
+  if (primary.overPages > 0) lines.push(`· 예상 초과 인쇄: 흑백 ${fmt(primary.overBw)}매 · 컬러 ${fmt(primary.overColor)}매 → 약 ${fmt(primary.overCost)}원 (초과분 포함 약 ${fmt(rental + primary.overCost)}원)`);
+  else lines.push('· 예상 초과 인쇄: 없음 (기본매수 내)');
+  lines.push('· 보증금 0원 · 설치비 0원 · 방문 A/S 출장비 0원');
+  lines.push(`· 문의: ${CONTACT.telText} / 카카오톡 상담 ${CONTACT.kakao}`);
+  return lines.join('\n');
+}
+
+function copySummary() {
+  const text = summaryText();
+  const done = ok => {
+    const t = $('#toast');
+    t.textContent = ok ? '계산 결과를 복사했어요. 카톡 상담에 붙여넣어 보세요.' : '복사가 어려우면 결과를 길게 눌러 복사해 주세요.';
+    t.classList.add('show');
+    clearTimeout(copySummary._t);
+    copySummary._t = setTimeout(() => t.classList.remove('show'), 2400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(fallbackCopy(text)));
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ── 이벤트 ── */
+function applyPreset() {
+  const i = ind(), s = staffObj();
+  state.bw = clamp(round10(s.rep * i.bw), 0, 5000);
+  state.color = clamp(round10(s.rep * i.color), 0, 1000);
+}
+
+function bind() {
+  $('#industryGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-industry]'); if (!b) return;
+    state.industry = b.dataset.industry;
+    applyPreset();
+    if (!state.a3Touched) state.a3 = ind().a3;
+    syncControls(); renderResult();
+  });
+  $('#staffSeg').addEventListener('click', e => {
+    const b = e.target.closest('[data-staff]'); if (!b) return;
+    state.staff = b.dataset.staff;
+    applyPreset();
+    syncControls(); renderResult();
+  });
+  $('#bwRange').addEventListener('input', e => {
+    state.bw = +e.target.value;
+    syncControls(); renderResult();
+  });
+  $('#colorRange').addEventListener('input', e => {
+    state.color = +e.target.value;
+    syncControls(); renderResult();
+  });
+  $('#a3Grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-a3]'); if (!b) return;
+    state.a3 = b.dataset.a3 === 'true';
+    state.a3Touched = true;
+    syncControls(); renderResult();
+  });
+  $('#pcToggle').addEventListener('click', e => {
+    const b = e.target.closest('[data-pc]'); if (!b) return;
+    state.pc = b.dataset.pc === 'true';
+    syncControls(); renderResult();
+  });
+  $('#pcGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-pc-type]'); if (!b) return;
+    state.pcType = b.dataset.pcType;
+    syncControls(); renderResult();
+  });
+  $('#qtyMinus').addEventListener('click', () => { state.pcQty = clamp(state.pcQty - 1, 1, 10); syncControls(); renderResult(); });
+  $('#qtyPlus').addEventListener('click', () => { state.pcQty = clamp(state.pcQty + 1, 1, 10); syncControls(); renderResult(); });
+  $('#resetPreset').addEventListener('click', () => { applyPreset(); syncControls(); renderResult(); });
+}
+
+buildRates();
+buildControls();
+bind();
+syncControls();
+renderResult();
+
+/* 테스트·검증용 (콘솔에서 확인 가능) */
+window.__calc = { state, MODELS, PCS, INDUSTRIES, STAFF, recommend, estimate, summaryText };
+</script>
+</body>
+</html>
