@@ -41,3 +41,5 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://guide.hprinter.co.kr/sitemap.xml
+
+#DaumWebMasterTool:c3f900e145e4bf3cefce793fdd2bbc2d6ef547eeed849ac02d6e50a0f50f7841:4ifXcm0XH92IVHgVY28gPA==
